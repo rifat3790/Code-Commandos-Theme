@@ -1,0 +1,93 @@
+.luxury-newsletter-section {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  text-align: center;
+}
+
+.newsletter__container {
+  max-width: 650px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+.newsletter__subtitle {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--color-accent);
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+.newsletter__title {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  line-height: 1.2;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .newsletter__title {
+    font-size: 28px;
+  }
+}
+
+.newsletter__text {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.7;
+  opacity: 0.75;
+  margin: 0 0 15px 0;
+  max-width: 480px;
+}
+
+/* Forms layout matching the luxury box heights */
+.newsletter__form {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+}
+
+@media (max-width: 480px) {
+  .newsletter__form {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+.newsletter__input {
+  flex-grow: 1;
+  height: 48px;
+  padding: 0 10px;
+  font-size: 13px;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  background-color: transparent;
+  color: var(--color-text);
+  outline: none;
+  font-family: var(--font-body);
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+}
+
+.newsletter__input:focus {
+  border-color: var(--color-accent);
+}
+
+.newsletter__btn {
+  height: 48px;
+  padding: 0 35px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 500;
+  cursor: pointer;
+  box-sizing: border-box;
+  white-space: nowrap;
+}

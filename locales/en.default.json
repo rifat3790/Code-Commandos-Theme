@@ -1,0 +1,30 @@
+{
+  "general": {
+    "cart": {
+      "title": "Shopping Bag",
+      "empty": "Your bag is empty",
+      "checkout": "Proceed to Checkout",
+      "view_cart": "View Bag",
+      "subtotal": "Subtotal",
+      "upsell_title": "Complete Your Look",
+      "discount_placeholder": "Enter promo code",
+      "discount_apply": "Apply",
+      "discount_applied": "Discount applied!",
+      "discount_invalid": "Invalid discount code",
+      "savings": "You save",
+      "add_to_cart": "Add to Bag"
+    },
+    "product": {
+      "add_to_cart": "Add to Bag",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "regular_price": "Regular price",
+      "sale_price": "Sale price",
+      "quick_view": "Quick View",
+      "quick_add": "Quick Add"
+    },
+    "accessibility": {
+      "close": "Close"
+    }
+  }
+}

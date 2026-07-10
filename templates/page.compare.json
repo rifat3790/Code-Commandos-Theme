@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-compare",
+      "settings": {
+        "container_type": "default",
+        "color_scheme": "1",
+        "subheading": "Side-by-Side Specs",
+        "heading": "Compare Products"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

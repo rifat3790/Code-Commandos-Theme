@@ -1,0 +1,147 @@
+/* Atelier Story Layout Styling */
+.atelier-story {
+  position: relative;
+  width: 100%;
+}
+
+.atelier-story__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 80px;
+  align-items: center;
+}
+
+@media (max-width: 991px) {
+  .atelier-story__grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+}
+
+/* Left details */
+.atelier-story__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.atelier-story__subheading {
+  display: block;
+  font-size: var(--font-size-button);
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-weight: 500;
+  color: var(--color-accent);
+  margin-bottom: 15px;
+}
+
+.atelier-story__heading {
+  font-size: clamp(calc(var(--font-size-h2) * 0.8), 3.5vw, var(--font-size-h2));
+  text-transform: uppercase;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  margin: 0 0 25px 0;
+}
+
+.atelier-story__desc {
+  font-size: var(--font-size-body);
+  line-height: 1.8;
+  opacity: 0.8;
+  margin-bottom: 30px;
+}
+
+/* Right collage */
+.atelier-story__collage {
+  position: relative;
+  height: 520px;
+  width: 100%;
+}
+
+@media (max-width: 576px) {
+  .atelier-story__collage {
+    height: 380px;
+  }
+}
+
+.collage-item {
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.03);
+  background-color: #f7f7f7;
+}
+
+.collage-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.collage-item:hover img {
+  transform: scale(1.06);
+}
+
+.collage-item--large {
+  width: 75%;
+  height: 420px;
+}
+
+@media (max-width: 576px) {
+  .collage-item--large {
+    height: 300px;
+  }
+}
+
+.collage-item--small {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 45%;
+  height: 260px;
+  border: 10px solid var(--color-bg);
+  z-index: 2;
+}
+
+@media (max-width: 576px) {
+  .collage-item--small {
+    height: 160px;
+    border-width: 6px;
+  }
+}
+
+/* Floating label */
+.collage-accent-box {
+  position: absolute;
+  top: 40px;
+  left: -20px;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  padding: 18px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 3;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 576px) {
+  .collage-accent-box {
+    padding: 10px 16px;
+    top: 20px;
+  }
+}
+
+.accent-box-year {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  color: var(--color-accent);
+  margin-bottom: 2px;
+  letter-spacing: 0.05em;
+}
+
+.accent-box-text {
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  opacity: 0.8;
+}

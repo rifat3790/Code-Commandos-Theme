@@ -1,0 +1,263 @@
+{{ 'section-custom-blocks-builder.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="custom-builder color-{{ section.settings.color_scheme }} section-{{ section.id }}-padding" id="MaisonBuilder-{{ section.id }}">
+  <div class="section-container-{{ section.settings.container_type }}">
+    <div class="custom-builder__container">
+      
+      {%- for block in section.blocks -%}
+        <div class="custom-builder__block-wrapper" {{ block.shopify_attributes }}>
+          {%- case block.type -%}
+            {%- when 'heading' -%}
+              {% render 'builder-heading', block: block %}
+            {%- when 'text' -%}
+              {% render 'builder-text', block: block %}
+            {%- when 'image' -%}
+              {% render 'builder-image', block: block %}
+            {%- when 'button' -%}
+              {% render 'builder-button', block: block %}
+            {%- when 'video' -%}
+              {% render 'builder-video', block: block %}
+            {%- when 'product' -%}
+              {% render 'builder-product', block: block %}
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Custom Blocks Builder",
+  "settings": [
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" },
+        { "value": "fullwidth", "label": "Full Width" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Block Heading",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Heading Text",
+          "default": "Premium Custom Builder"
+        },
+        {
+          "type": "select",
+          "id": "tag_size",
+          "label": "Heading Size",
+          "options": [
+            { "value": "h1", "label": "H1 Sizing" },
+            { "value": "h2", "label": "H2 Sizing" },
+            { "value": "h3", "label": "H3 Sizing" }
+          ],
+          "default": "h2"
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Text Alignment",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "center"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Block Paragraph Text",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text Paragraph",
+          "default": "Customize your layouts dynamically with custom drag-and-drop elements designed to give you complete storefront control."
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Text Alignment",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "center"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "Block Image Layout",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image file"
+        },
+        {
+          "type": "range",
+          "id": "image_width",
+          "min": 10,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "label": "Image Max Width",
+          "default": 100
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Image Alignment",
+          "options": [
+            { "value": "flex-start", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "flex-end", "label": "Right" }
+          ],
+          "default": "center"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Block Action Button",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Button Label",
+          "default": "Explore More"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Button Link"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Button Design Style",
+          "options": [
+            { "value": "btn-primary", "label": "Primary Button" },
+            { "value": "btn-secondary", "label": "Secondary Button" }
+          ],
+          "default": "btn-primary"
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Button Alignment",
+          "options": [
+            { "value": "flex-start", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "flex-end", "label": "Right" }
+          ],
+          "default": "center"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "name": "Block Video Player",
+      "settings": [
+        {
+          "type": "text",
+          "id": "video_url",
+          "label": "Direct MP4 Link",
+          "default": "https://cdn.shopify.com/videos/c/o/v/c7ff3b10b00c436b9e28f1b6a12bfbdc.mp4"
+        }
+      ]
+    },
+    {
+      "type": "product",
+      "name": "Block Featured Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Featured Product"
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Card Alignment",
+          "options": [
+            { "value": "flex-start", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "flex-end", "label": "Right" }
+          ],
+          "default": "center"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Blocks Builder",
+      "blocks": [
+        { "type": "heading", "settings": { "text": "Craft Your Page Layout" } },
+        { "type": "text", "settings": { "text": "Combine headings, texts, images, and videos in drag-and-drop custom slots." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

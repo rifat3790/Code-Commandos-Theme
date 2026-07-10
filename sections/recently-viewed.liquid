@@ -1,0 +1,145 @@
+{{ 'section-recently-viewed.css' | asset_url | stylesheet_tag }}
+
+<section class="recently-viewed-section" 
+         id="RecentlyViewedSection-{{ section.id }}"
+         style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px; display: none;"
+         data-section-id="{{ section.id }}">
+  
+  <div class="section-container-{{ section.settings.container_type }}">
+    
+    <div class="featured-collection__header animate-on-scroll" style="text-align: {{ section.settings.text_alignment | default: 'center' }}; margin-bottom: 40px;">
+      {%- if section.settings.subheading != blank -%}
+        <span class="featured-collection__subheading" style="display: block;">{{ section.settings.subheading }}</span>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="featured-collection__heading" style="margin: 10px 0 0 0;">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.description != blank -%}
+        <div class="featured-collection__description rte" style="margin-top: 15px; opacity: 0.75; font-size: 14px; max-width: 700px; {% if section.settings.text_alignment == 'center' or section.settings.text_alignment == blank %}margin-left: auto; margin-right: auto;{% endif %}">
+          {{ section.settings.description }}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Container Grid -->
+    <div class="luxury-grid recently-viewed-grid" id="RecentlyViewedGrid-{{ section.id }}">
+      <!-- Injected by JavaScript -->
+    </div>
+
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const section = document.getElementById('RecentlyViewedSection-{{ section.id }}');
+    const grid = document.getElementById('RecentlyViewedGrid-{{ section.id }}');
+    if (!section || !grid) return;
+
+    // Get recently viewed list
+    const items = JSON.parse(localStorage.getItem('recently_viewed_products')) || [];
+    
+    // Filter out current product handle if on product page
+    const currentUrl = window.location.pathname;
+    const filteredItems = items.filter(item => !item.url.includes(currentUrl)).slice(0, 4);
+
+    if (filteredItems.length === 0) {
+      section.style.display = 'none';
+      return;
+    }
+
+    section.style.display = 'block';
+
+    let html = '';
+    filteredItems.forEach(item => {
+      html += `
+        <div class="product-card product-card--minimal">
+          <div class="product-card__media-wrapper hover-zoom-container">
+            <a href="${item.url}" class="product-card__link">
+              <img class="product-card__main-img" src="${item.image}" alt="${item.title}" loading="lazy">
+            </a>
+          </div>
+          <div class="product-card__info" style="padding-top: 15px; text-align: center; display: flex; flex-direction: column; align-items: center;">
+            <h3 class="product-card__title" style="font-family: var(--font-body); font-size: 14px; text-transform: uppercase; margin-bottom: 8px;"><a href="${item.url}">${item.title}</a></h3>
+            <div class="product-card__price-wrapper" style="font-size: 14px;">
+              <span class="product-card__price">${item.price}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+
+    grid.innerHTML = html;
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Recently Viewed Products",
+  "settings": [
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" },
+        { "value": "fullwidth", "label": "Full Width (Edge-to-Edge)" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Your History"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Recently Viewed",
+      "default": "Recently Viewed"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Section Description"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "Recently Viewed Products"
+    }
+  ]
+}
+{% endschema %}

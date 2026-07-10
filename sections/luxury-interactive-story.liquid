@@ -1,0 +1,179 @@
+{{ 'section-luxury-interactive-story.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="luxury-interactive-story color-{{ section.settings.color_scheme }} section-{{ section.id }}-padding" id="LuxuryInteractiveStory-{{ section.id }}" data-section-id="{{ section.id }}">
+  <div class="section-container-{{ section.settings.container_type }}">
+    
+    <div class="interactive-story__wrapper">
+      
+      <!-- Left Column: Dynamic Visuals -->
+      <div class="interactive-story__media-panel animate-on-scroll">
+        {%- for block in section.blocks -%}
+          <div class="interactive-story__image-wrapper {% if forloop.first %}active{% endif %}" data-story-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              <img class="interactive-story__img" 
+                   src="{{ block.settings.image | image_url: width: 1000 }}" 
+                   alt="{{ block.settings.title | escape }}" 
+                   loading="lazy">
+            {%- else -%}
+              {{ 'image' | placeholder_svg_tag: 'placeholder-svg interactive-story__img' }}
+            {%- endif -%}
+            
+            {%- if block.settings.tag != blank -%}
+              <div class="interactive-story__glass-tag">
+                <span>{{ block.settings.tag | escape }}</span>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <!-- Right Column: Interactive Navigation -->
+      <div class="interactive-story__nav animate-on-scroll">
+        {%- for block in section.blocks -%}
+          <button type="button" 
+                  class="interactive-story__tab {% if forloop.first %}active{% endif %}" 
+                  data-story-trigger="{{ forloop.index0 }}"
+                  aria-label="View story step {{ forloop.index }}">
+            <span class="interactive-story__tab-num">0{{ forloop.index }}</span>
+            <h3 class="interactive-story__tab-title">{{ block.settings.title | default: 'Artisanal Stage' }}</h3>
+            <p class="interactive-story__tab-desc">{{ block.settings.description | escape }}</p>
+          </button>
+        {%- endfor -%}
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const section = document.getElementById('LuxuryInteractiveStory-{{ section.id }}');
+    if (!section) return;
+    
+    const triggers = section.querySelectorAll('[data-story-trigger]');
+    const images = section.querySelectorAll('[data-story-index]');
+    
+    triggers.forEach(trigger => {
+      trigger.addEventListener('click', function() {
+        const index = this.getAttribute('data-story-trigger');
+        
+        // Remove active class from all triggers and images
+        triggers.forEach(t => t.classList.remove('active'));
+        images.forEach(img => img.classList.remove('active'));
+        
+        // Set active class
+        this.classList.add('active');
+        const targetImg = section.querySelector(`[data-story-index="${index}"]`);
+        if (targetImg) {
+          targetImg.classList.add('active');
+        }
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Interactive Story Tabs",
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" },
+        { "value": "fullwidth", "label": "Full Width (Edge-to-Edge)" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "story_step",
+      "name": "Story Step",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Step Image"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Glass Overlay Tag",
+          "default": "Atelier Paris"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Step Title",
+          "default": "Selection of Materials"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Step Description",
+          "default": "We source only the finest raw fibers under strict environmental codes, carefully hand-inspecting each thread before assembly."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Interactive Story Tabs",
+      "blocks": [
+        { "type": "story_step", "settings": { "title": "Selection of Materials", "tag": "Como, Italy" } },
+        { "type": "story_step", "settings": { "title": "Artisanal Tailoring", "tag": "Atelier Milan" } },
+        { "type": "story_step", "settings": { "title": "Signature Finishing", "tag": "Maison Standard" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

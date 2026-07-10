@@ -1,0 +1,32 @@
+/* Featured Collection Styling */
+.featured-collection {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.featured-collection__header {
+  margin-bottom: 60px;
+}
+
+.featured-collection__subheading {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-weight: 500;
+  color: var(--color-accent);
+  margin-bottom: 12px;
+}
+
+.featured-collection__heading {
+  font-size: clamp(calc(var(--font-size-h2) * 0.8), 4vw, var(--font-size-h2));
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0;
+}
+
+/* Extra grid alignment spacing on collection layouts */
+.featured-collection__grid {
+  align-items: stretch;
+}

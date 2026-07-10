@@ -1,0 +1,150 @@
+{%- style -%}
+  .spacer-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round }}px;
+    background: {{ section.settings.background | default: 'transparent' }};
+  }
+  @media screen and (min-width: 750px) {
+    .spacer-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  {%- if section.settings.show_border -%}
+    .spacer-{{ section.id }}__border {
+      border-top: {{ section.settings.border_thickness }}px {{ section.settings.border_style }} {{ section.settings.border_color | default: 'rgba(18,18,18,0.1)' }};
+      width: 100%;
+    }
+  {%- endif -%}
+  {%- unless section.settings.show_on_mobile -%}
+    @media screen and (max-width: 749px) {
+      .spacer-{{ section.id }} { display: none !important; }
+    }
+  {%- endunless -%}
+  {%- unless section.settings.show_on_desktop -%}
+    @media screen and (min-width: 750px) {
+      .spacer-{{ section.id }} { display: none !important; }
+    }
+  {%- endunless -%}
+{%- endstyle -%}
+
+<div class="spacer-{{ section.id }} color-{{ section.settings.color_scheme | default: 'scheme-1' }}" id="MaisonSpacer-{{ section.id }}">
+  <div class="section-container-{{ section.settings.container_type }}">
+    {%- if section.settings.show_border -%}
+      <div class="spacer-{{ section.id }}__border"></div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Luxury Spacer / Divider",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Spacer Layout"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Height Top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Height Bottom",
+      "default": 40
+    },
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" },
+        { "value": "fullwidth", "label": "Full Width" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color_background",
+      "id": "background",
+      "label": "Background (Solid or Gradient)",
+      "default": "transparent"
+    },
+    {
+      "type": "header",
+      "content": "Border Options"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show Divider Line",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "border_style",
+      "label": "Border Style",
+      "options": [
+        { "value": "solid", "label": "Solid" },
+        { "value": "dashed", "label": "Dashed" },
+        { "value": "dotted", "label": "Dotted" }
+      ],
+      "default": "solid"
+    },
+    {
+      "type": "range",
+      "id": "border_thickness",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "label": "Border Thickness",
+      "default": 1
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "default": "#121212"
+    },
+    {
+      "type": "header",
+      "content": "Visibility Controls"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_mobile",
+      "label": "Show on Mobile",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_desktop",
+      "label": "Show on Desktop",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Spacer / Divider"
+    }
+  ]
+}
+{% endschema %}

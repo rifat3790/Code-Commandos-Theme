@@ -1,0 +1,314 @@
+<section class="compare-section color-scheme--{{ section.settings.color_scheme | default: '1' }}" 
+         style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  
+  <div class="section-container-{{ section.settings.container_type }}">
+    
+    <div class="featured-collection__header text-align-center" style="margin-bottom: 50px;">
+      {%- if section.settings.subheading != blank -%}
+        <span class="featured-collection__subheading" style="display: block;">{{ section.settings.subheading }}</span>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="featured-collection__heading" style="margin: 10px 0 0 0;">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+    </div>
+
+    <!-- Compare Container Wrapper -->
+    <div class="compare-table-wrapper" id="CompareTableWrapper" style="overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--color-border); border-radius: var(--image-border-radius); background-color: var(--color-bg);">
+      <table class="compare-table" id="CompareTable" style="width: 100%; border-collapse: collapse; min-width: 800px; text-align: left; font-family: var(--font-body); font-size: 14px; table-layout: fixed;">
+        <!-- Columns will be injected dynamically -->
+        <thead>
+          <tr id="Row-Header" style="border-bottom: 1px solid var(--color-border);">
+            <th class="compare-row-title" style="width: 220px; padding: 25px; font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.1em; border-right: 1px solid var(--color-border); background-color: rgba(var(--color-border-rgb, 229, 229, 229), 0.1);">Product Spec</th>
+            <!-- Dynamic Headers injected here -->
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="Row-Image" style="border-bottom: 1px solid var(--color-border);">
+            <td class="compare-row-title" style="padding: 20px 25px; border-right: 1px solid var(--color-border); font-weight: 500;">Preview</td>
+          </tr>
+          <tr id="Row-Title" style="border-bottom: 1px solid var(--color-border);">
+            <td class="compare-row-title" style="padding: 20px 25px; border-right: 1px solid var(--color-border); font-weight: 500;">Title</td>
+          </tr>
+          <tr id="Row-Price" style="border-bottom: 1px solid var(--color-border);">
+            <td class="compare-row-title" style="padding: 20px 25px; border-right: 1px solid var(--color-border); font-weight: 500;">Price</td>
+          </tr>
+          <tr id="Row-Vendor" style="border-bottom: 1px solid var(--color-border);">
+            <td class="compare-row-title" style="padding: 20px 25px; border-right: 1px solid var(--color-border); font-weight: 500;">Brand / Designer</td>
+          </tr>
+          <tr id="Row-Availability" style="border-bottom: 1px solid var(--color-border);">
+            <td class="compare-row-title" style="padding: 20px 25px; border-right: 1px solid var(--color-border); font-weight: 500;">Availability</td>
+          </tr>
+          <tr id="Row-Type" style="border-bottom: 1px solid var(--color-border);">
+            <td class="compare-row-title" style="padding: 20px 25px; border-right: 1px solid var(--color-border); font-weight: 500;">Type</td>
+          </tr>
+          <tr id="Row-Description" style="border-bottom: 1px solid var(--color-border);">
+            <td class="compare-row-title" style="padding: 20px 25px; border-right: 1px solid var(--color-border); font-weight: 500;">Excerpt</td>
+          </tr>
+          <tr id="Row-Buy" style="border-bottom: 1px solid var(--color-border);">
+            <td class="compare-row-title" style="padding: 20px 25px; border-right: 1px solid var(--color-border); font-weight: 500;">Action</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="compare-empty-msg text-align-center" id="CompareEmptyMessage" style="display: none; padding: 60px 0;">
+      <p style="font-size: 16px; opacity: 0.8; margin-bottom: 25px;">No products currently selected for comparison.</p>
+      <a href="/collections/all" class="btn-primary" style="padding: 12px 30px;">Continue Shopping</a>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    initCompareTable();
+  });
+
+  async function initCompareTable() {
+    const tableWrapper = document.getElementById('CompareTableWrapper');
+    const emptyMsg = document.getElementById('CompareEmptyMessage');
+    if (!tableWrapper) return;
+
+    try {
+      let compareList = JSON.parse(localStorage.getItem('shopify_compare')) || [];
+      if (compareList.length === 0) {
+        tableWrapper.style.display = 'none';
+        emptyMsg.style.display = 'block';
+        return;
+      }
+
+      // Fetch products in parallel
+      const productPromises = compareList.map(handle => 
+        fetch(`/products/${handle}.js`)
+          .then(res => res.ok ? res.json() : null)
+          .catch(() => null)
+      );
+
+      const products = (await Promise.all(productPromises)).filter(p => p !== null);
+
+      if (products.length === 0) {
+        tableWrapper.style.display = 'none';
+        emptyMsg.style.display = 'block';
+        return;
+      }
+
+      // Inject data for each row
+      products.forEach(product => {
+        injectProductColumn(product);
+      });
+
+      bindCompareRemoveEvents();
+    } catch (e) {
+      console.error('Compare table error:', e);
+      tableWrapper.innerHTML = '<div class="error-msg">Could not load comparisons. Please refresh.</div>';
+    }
+  }
+
+  function injectProductColumn(product) {
+    const headerRow = document.getElementById('Row-Header');
+    const imageRow = document.getElementById('Row-Image');
+    const titleRow = document.getElementById('Row-Title');
+    const priceRow = document.getElementById('Row-Price');
+    const vendorRow = document.getElementById('Row-Vendor');
+    const availRow = document.getElementById('Row-Availability');
+    const typeRow = document.getElementById('Row-Type');
+    const descRow = document.getElementById('Row-Description');
+    const buyRow = document.getElementById('Row-Buy');
+
+    const productColId = `compare-col-${product.handle}`;
+    const productPrice = product.price;
+    const comparePrice = product.compare_at_price;
+    const onSale = comparePrice > productPrice;
+
+    // 1. Header (Remove button & spacing)
+    const th = document.createElement('th');
+    th.className = productColId;
+    th.style.padding = '20px';
+    th.style.position = 'relative';
+    th.style.borderRight = '1px solid var(--color-border)';
+    th.innerHTML = `
+      <button type="button" class="js-compare-remove-col" data-handle="${product.handle}" style="position: absolute; right: 15px; top: 15px; background: none; border: none; cursor: pointer; color: var(--color-text); opacity: 0.5;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    `;
+    headerRow.appendChild(th);
+
+    // 2. Image
+    const tdImg = document.createElement('td');
+    tdImg.className = productColId;
+    tdImg.style.padding = '20px';
+    tdImg.style.borderRight = '1px solid var(--color-border)';
+    const imgUrl = product.featured_image ? product.featured_image : 'https://cdn.shopify.com/s/images/themes/product-1.png';
+    tdImg.innerHTML = `
+      <a href="${product.url}">
+        <img src="${imgUrl}" alt="${product.title}" style="width: 100%; max-width: 150px; height: auto; aspect-ratio: 3/4; object-fit: cover; display: block; margin: 0 auto; border-radius: var(--image-border-radius);">
+      </a>
+    `;
+    imageRow.appendChild(tdImg);
+
+    // 3. Title
+    const tdTitle = document.createElement('td');
+    tdTitle.className = productColId;
+    tdTitle.style.padding = '20px';
+    tdTitle.style.borderRight = '1px solid var(--color-border)';
+    tdTitle.style.fontWeight = '500';
+    tdTitle.innerHTML = `<a href="${product.url}" style="text-decoration: none; color: var(--color-text);">${product.title}</a>`;
+    titleRow.appendChild(tdTitle);
+
+    // 4. Price
+    const tdPrice = document.createElement('td');
+    tdPrice.className = productColId;
+    tdPrice.style.padding = '20px';
+    tdPrice.style.borderRight = '1px solid var(--color-border)';
+    let priceText = `<strong style="color: var(--color-accent);">${formatMoney(productPrice)}</strong>`;
+    if (onSale) {
+      priceText += ` <span style="text-decoration: line-through; opacity: 0.5; margin-left: 8px;">${formatMoney(comparePrice)}</span>`;
+    }
+    tdPrice.innerHTML = priceText;
+    priceRow.appendChild(tdPrice);
+
+    // 5. Vendor
+    const tdVendor = document.createElement('td');
+    tdVendor.className = productColId;
+    tdVendor.style.padding = '20px';
+    tdVendor.style.borderRight = '1px solid var(--color-border)';
+    tdVendor.style.opacity = '0.8';
+    tdVendor.innerHTML = product.vendor || 'Luxury Maison';
+    vendorRow.appendChild(tdVendor);
+
+    // 6. Availability
+    const tdAvail = document.createElement('td');
+    tdAvail.className = productColId;
+    tdAvail.style.padding = '20px';
+    tdAvail.style.borderRight = '1px solid var(--color-border)';
+    const inStock = product.available;
+    tdAvail.innerHTML = inStock 
+      ? `<span style="color:#28a745; font-weight: 500;">● In Stock</span>` 
+      : `<span style="color:#dc3545; font-weight: 500;">● Out of stock</span>`;
+    availRow.appendChild(tdAvail);
+
+    // 7. Type
+    const tdType = document.createElement('td');
+    tdType.className = productColId;
+    tdType.style.padding = '20px';
+    tdType.style.borderRight = '1px solid var(--color-border)';
+    tdType.style.opacity = '0.8';
+    tdType.innerHTML = product.type || 'Collection Piece';
+    typeRow.appendChild(tdType);
+
+    // 8. Description excerpt
+    const tdDesc = document.createElement('td');
+    tdDesc.className = productColId;
+    tdDesc.style.padding = '20px';
+    tdDesc.style.borderRight = '1px solid var(--color-border)';
+    tdDesc.style.fontSize = '12px';
+    tdDesc.style.lineHeight = '1.6';
+    tdDesc.style.opacity = '0.75';
+    // Clean html tags from content
+    const cleanDesc = product.description ? product.description.replace(/<[^>]*>/g, '').substring(0, 100) + '...' : 'Premium couture collections catalog items.';
+    tdDesc.innerHTML = cleanDesc;
+    descRow.appendChild(tdDesc);
+
+    // 9. Buy buttons action
+    const tdBuy = document.createElement('td');
+    tdBuy.className = productColId;
+    tdBuy.style.padding = '20px';
+    tdBuy.style.borderRight = '1px solid var(--color-border)';
+    tdBuy.innerHTML = `
+      <a href="${product.url}" class="btn-primary" style="display: block; text-align: center; font-size: 11px; padding: 10px; text-transform: uppercase; letter-spacing: 0.1em; text-decoration: none;">View Item</a>
+    `;
+    buyRow.appendChild(tdBuy);
+  }
+
+  function bindCompareRemoveEvents() {
+    const removeBtns = document.querySelectorAll('.js-compare-remove-col');
+    removeBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const handle = btn.getAttribute('data-handle');
+        let compareList = JSON.parse(localStorage.getItem('shopify_compare')) || [];
+        compareList = compareList.filter(h => h !== handle);
+        localStorage.setItem('shopify_compare', JSON.stringify(compareList));
+
+        // Remove the product column from the table
+        const colClass = `compare-col-${handle}`;
+        document.querySelectorAll(`.${colClass}`).forEach(el => el.remove());
+
+        // Check if compare is empty
+        const tableWrapper = document.getElementById('CompareTableWrapper');
+        const emptyMsg = document.getElementById('CompareEmptyMessage');
+        if (compareList.length === 0) {
+          tableWrapper.style.display = 'none';
+          emptyMsg.style.display = 'block';
+        }
+      });
+    });
+  }
+
+  function formatMoney(cents) {
+    const dollars = cents / 100;
+    return '$' + dollars.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Compare Products Section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" },
+        { "value": "fullwidth", "label": "Full Width (Edge-to-Edge)" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Section Color Scheme",
+      "options": [
+        { "value": "1", "label": "Scheme 1 (Light)" },
+        { "value": "2", "label": "Scheme 2 (Dark)" },
+        { "value": "3", "label": "Scheme 3 (Luxury Gold)" }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Side-by-Side Specs"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Compare Products"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 80
+    }
+  ]
+}
+{% endschema %}

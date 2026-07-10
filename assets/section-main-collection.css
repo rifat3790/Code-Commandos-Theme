@@ -1,0 +1,103 @@
+/* Main Collection Catalog Styling */
+.main-collection-section {
+  position: relative;
+  width: 100%;
+}
+
+.collection-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.collection-title {
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0 0 15px 0;
+}
+
+.collection-description {
+  max-width: 650px;
+  margin: 0 auto;
+  font-size: 14px;
+  line-height: 1.7;
+  opacity: 0.7;
+}
+
+/* Toolbar */
+.collection-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 40px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 576px) {
+  .collection-toolbar {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+}
+
+.collection-toolbar__sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.collection-toolbar__sort label {
+  white-space: nowrap;
+}
+
+.sort-by-select {
+  padding: 6px 12px;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Pagination navigation bar style */
+.pagination-container {
+  margin-top: 60px;
+  display: flex;
+  justify-content: center;
+}
+
+.pagination-list {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 8px;
+}
+
+.pagination-link {
+  display: flex;
+  width: 42px;
+  height: 42px;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--color-border);
+  font-size: 12px;
+  color: var(--color-text);
+  font-weight: 500;
+  transition: var(--transition-smooth);
+}
+
+.pagination-link:hover,
+.pagination-link.active {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: #ffffff;
+}

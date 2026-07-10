@@ -1,0 +1,167 @@
+{{ 'section-video-text.css' | asset_url | stylesheet_tag }}
+
+<section class="video-text-section color-{{ section.settings.color_scheme | default: 'scheme-1' }}" 
+         style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;"
+         data-section-id="{{ section.id }}">
+  
+  <div class="section-container-{{ section.settings.container_type }}">
+    <div class="video-text__grid layout--{{ section.settings.layout_order }}">
+      
+      <!-- Video Block -->
+      <div class="video-text__media animate-on-scroll">
+        {%- if section.settings.video_url != blank -%}
+          <video class="video-text__video" autoplay muted loop playsinline poster="{{ section.settings.poster_image | image_url: width: 800 }}">
+            <source src="{{ section.settings.video_url }}" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        {%- else -%}
+          <!-- Placeholder visual when no video is selected -->
+          <div class="video-text__placeholder">
+            {%- if section.settings.poster_image != blank -%}
+              <img src="{{ section.settings.poster_image | image_url: width: 1000 }}" alt="Luxury visual layout image">
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Text Content Block -->
+      <div class="video-text__content-block animate-on-scroll">
+        <div class="video-text__content-inner">
+          
+          {%- if section.settings.subheading != blank -%}
+            <span class="video-text__subheading">{{ section.settings.subheading }}</span>
+          {%- endif -%}
+
+          {%- if section.settings.heading != blank -%}
+            <h2 class="video-text__heading">{{ section.settings.heading }}</h2>
+          {%- endif -%}
+
+          {%- if section.settings.text != blank -%}
+            <div class="video-text__text">
+              {{ section.settings.text }}
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.button_label != blank -%}
+            <a href="{{ section.settings.button_link | default: '#' }}" class="btn-primary video-text__btn">
+              {{ section.settings.button_label }}
+            </a>
+          {%- endif -%}
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Video with Text Story",
+  "settings": [
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" },
+        { "value": "fullwidth", "label": "Full Width (Edge-to-Edge)" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "header",
+      "content": "Video Settings"
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Direct MP4 Video URL",
+      "info": "Upload an MP4 file in Shopify Files and paste URL here.",
+      "default": "https://assets.mixkit.co/videos/preview/mixkit-fashion-woman-with-silver-makeup-40810-large.mp4"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster_image",
+      "label": "Poster / Fallback Image"
+    },
+    {
+      "type": "select",
+      "id": "layout_order",
+      "label": "Desktop Layout Layout Style",
+      "options": [
+        { "value": "video-first", "label": "Video on Left, Text on Right" },
+        { "value": "text-first", "label": "Text on Left, Video on Right" }
+      ],
+      "default": "video-first"
+    },
+    {
+      "type": "header",
+      "content": "Story Text Settings"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Brand Narrative"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Uncompromising Quality & Luxury Craftsmanship"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Main Story Text",
+      "default": "<p>Our pieces are designed for individuals who appreciate the luxury of detail, combining time-honored artisanal methods with contemporary silhouettes. Each piece undergoes rigorous inspection to meet the standards of luxury curation.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Discover Our Atelier"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 80
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video with Text Story"
+    }
+  ]
+}
+{% endschema %}

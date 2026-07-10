@@ -1,0 +1,487 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.scheme_1_btn_bg }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags -%} &ndash; tagged "{{ current_tags | join: ', ' }}"{%- endif -%}
+      {%- if current_page != 1 -%} &ndash; Page {{ current_page }}{%- endif -%}
+      {%- unless page_title contains shop.name -%} &ndash; {{ shop.name }}{%- endunless -%}
+    </title>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    {% render 'meta-tags' %}
+
+    {{ content_for_header }}
+
+    <!-- Backup Google Fonts loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- CSS Variables, Color Schemes and Custom Font CDN Loading -->
+    <style>
+      /* Heading Custom CDN Font Injection or Google Fonts Backup Picker */
+      {%- if settings.custom_font_heading_url != blank -%}
+        @font-face {
+          font-family: '{{ settings.custom_font_heading_name | default: "CustomHeading" }}';
+          src: url('{{ settings.custom_font_heading_url }}') format('woff2');
+          font-weight: normal;
+          font-style: normal;
+          font-display: swap;
+        }
+      {%- else -%}
+        {{ settings.font_heading | font_face: font_display: 'swap' }}
+      {%- endif -%}
+
+      /* Body Custom CDN Font Injection or Google Fonts Backup Picker */
+      {%- if settings.custom_font_body_url != blank -%}
+        @font-face {
+          font-family: '{{ settings.custom_font_body_name | default: "CustomBody" }}';
+          src: url('{{ settings.custom_font_body_url }}') format('woff2');
+          font-weight: normal;
+          font-style: normal;
+          font-display: swap;
+        }
+      {%- else -%}
+        {{ settings.font_body | font_face: font_display: 'swap' }}
+      {%- endif -%}
+
+      /* Root variables */
+      :root {
+        --font-heading: {% if settings.custom_font_heading_url != blank %}'{{ settings.custom_font_heading_name | default: "CustomHeading" }}', serif{% else %}{{ settings.font_heading.family }}, {{ settings.font_heading.fallback_families }}{% endif %};
+        --font-body: {% if settings.custom_font_body_url != blank %}'{{ settings.custom_font_body_name | default: "CustomBody" }}', sans-serif{% else %}{{ settings.font_body.family }}, {{ settings.font_body.fallback_families }}{% endif %};
+        
+        --color-sale-badge: {{ settings.color_sale_badge | default: '#9e2a2b' }};
+        --color-new-badge: {{ settings.color_new_badge | default: '#c5a880' }};
+        
+        /* Container sizing */
+        --container-max-width: {{ settings.global_container_width | default: 1400 }}px;
+        --grid-gap: 30px;
+        
+        /* Border Radii Customization */
+        --button-border-radius: {{ settings.button_border_radius | default: 0 }}px;
+        --card-border-radius: {{ settings.card_border_radius | default: 0 }}px;
+        --image-border-radius: {{ settings.image_border_radius | default: 0 }}px;
+        
+        /* Typography Scale Variables */
+        --font-size-h1: {{ settings.font_size_h1 | default: 42 }}px;
+        --font-size-h2: {{ settings.font_size_h2 | default: 32 }}px;
+        --font-size-h3: {{ settings.font_size_h3 | default: 24 }}px;
+        --font-size-h4: {{ settings.font_size_h4 | default: 18 }}px;
+        --font-size-h5: {{ settings.font_size_h5 | default: 14 }}px;
+        --font-size-body: {{ settings.font_size_body | default: 14 }}px;
+        --font-size-button: {{ settings.font_size_button | default: 12 }}px;
+        --font-size-subtitle: {{ settings.font_size_subtitle | default: 12 }}px;
+
+        --font-weight-h1: {{ settings.font_weight_h1 | default: 300 }};
+        --font-weight-h2: {{ settings.font_weight_h2 | default: 300 }};
+        --font-weight-button: {{ settings.font_weight_button | default: 500 }};
+        
+        --animation-speed: {% if settings.enable_animations %}{{ settings.animation_speed | default: '1s' }}{% else %}0s{% endif %};
+        --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        --transition-bounce: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      /* Dynamic global styles */
+      body, html {
+        background-color: var(--color-bg);
+        color: var(--color-text);
+        font-family: var(--font-body);
+        font-size: var(--font-size-body);
+        margin: 0;
+        padding: 0;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      h1 { 
+        font-family: var(--font-heading);
+        font-size: var(--font-size-h1); 
+        font-weight: var(--font-weight-h1);
+      }
+      h2, .featured-collection__heading, .video-text__heading, .bundle-heading, .atelier-story__heading, .collection-split__title { 
+        font-family: var(--font-heading) !important;
+        font-size: var(--font-size-h2) !important; 
+        font-weight: var(--font-weight-h2) !important;
+      }
+      h3 { 
+        font-family: var(--font-heading);
+        font-size: var(--font-size-h3); 
+        font-weight: 300;
+      }
+      h4 { 
+        font-family: var(--font-heading);
+        font-size: var(--font-size-h4); 
+        font-weight: 300;
+      }
+      h5 { 
+        font-family: var(--font-heading);
+        font-size: var(--font-size-h5); 
+        font-weight: 300;
+      }
+      p, .featured-collection__description, .video-text__text, .atelier-story__desc, .timeline__slide-text, .split-slideshow__text, .services__description, .circular-text__desc, .sticky-showcase__text, .sticky-showcase__item-desc, .spinning-pillars__desc { 
+        font-family: var(--font-body) !important;
+        font-size: var(--font-size-body) !important; 
+      }
+      .btn-primary, .btn-secondary, .button, input[type="submit"], input[type="button"] { 
+        font-size: var(--font-size-button) !important; 
+        font-weight: var(--font-weight-button) !important;
+        border-radius: var(--button-border-radius) !important;
+      }
+
+      /* Unified global subheadings */
+      .featured-collection__subheading,
+      .gallery-grid__subtitle,
+      .comparison__subtitle,
+      .spinning-pillars__subtitle,
+      .timeline__slide-subtitle,
+      .split-slideshow__subtitle,
+      .video-text__subheading,
+      .bundle-subheading,
+      .atelier-story__subheading,
+      .collection-split__subtitle,
+      .floating-promo__tag,
+      .brand-dna__item-tag,
+      .interactive-story__tab-num {
+        font-size: var(--font-size-subtitle) !important;
+        font-weight: 400 !important;
+        letter-spacing: 0.25em !important;
+        text-transform: uppercase !important;
+        color: var(--color-accent) !important;
+      }
+
+      /* Dynamic Color Scheme Scoping Variables */
+      {% for scheme in settings.color_schemes %}
+        .color-{{ scheme.id }},
+        .color-scheme--{{ forloop.index }} {
+          --color-bg: {{ scheme.settings.background }};
+          --color-text: {{ scheme.settings.text }};
+          --color-primary: {{ scheme.settings.primary_button }};
+          --color-accent: {{ scheme.settings.primary_button }};
+          --color-border: {{ scheme.settings.secondary_button_border }};
+          --color-border-rgb: {{ scheme.settings.secondary_button_border | color_to_rgb | replace: 'rgb(', '' | replace: ')', '' }};
+          --color-btn-bg: {{ scheme.settings.primary_button }};
+          --color-btn-text: {{ scheme.settings.on_primary_button }};
+          --color-btn-hover-bg: {{ scheme.settings.primary_button_hover | default: '#121212' }};
+          --color-btn-hover-text: {{ scheme.settings.on_primary_button_hover | default: '#ffffff' }};
+          --color-sec-btn-bg: {{ scheme.settings.secondary_button }};
+          --color-sec-btn-text: {{ scheme.settings.on_secondary_button }};
+        }
+      {% endfor %}
+
+      [class^="color-"],
+      [class*=" color-"] {
+        background-color: var(--color-bg);
+        color: var(--color-text);
+      }
+
+      :root {
+        {% assign default_scheme = settings.color_schemes | first %}
+        {% if default_scheme %}
+          --color-bg: {{ default_scheme.settings.background }};
+          --color-text: {{ default_scheme.settings.text }};
+          --color-primary: {{ default_scheme.settings.primary_button }};
+          --color-accent: {{ default_scheme.settings.primary_button }};
+          --color-border: {{ default_scheme.settings.secondary_button_border }};
+          --color-border-rgb: {{ default_scheme.settings.secondary_button_border | color_to_rgb | replace: 'rgb(', '' | replace: ')', '' }};
+          --color-btn-bg: {{ default_scheme.settings.primary_button }};
+          --color-btn-text: {{ default_scheme.settings.on_primary_button }};
+          --color-btn-hover-bg: {{ default_scheme.settings.primary_button_hover | default: '#121212' }};
+          --color-btn-hover-text: {{ default_scheme.settings.on_primary_button_hover | default: '#ffffff' }};
+          --color-sec-btn-bg: {{ default_scheme.settings.secondary_button }};
+          --color-sec-btn-text: {{ default_scheme.settings.on_secondary_button }};
+        {% endif %}
+      }
+
+      /* Global Custom CSS developer setting */
+      {{ settings.custom_css }}
+    </style>
+
+    {%- if settings.enable_page_transition -%}
+      <style>
+        /* Page Transition Overlay Styles */
+        .page-transition-overlay {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100vw;
+          height: 100vh;
+          background-color: {{ settings.color_schemes.first.settings.background | default: '#ffffff' }};
+          background-color: var(--color-bg, #ffffff);
+          z-index: 999999;
+          pointer-events: auto;
+          opacity: 1;
+          visibility: visible;
+          transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s;
+        }
+
+        .page-transition-overlay.fade-out {
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+        }
+
+        /* 1. Slide Up Transition */
+        {%- if settings.page_transition_style == 'slide-up' -%}
+          .page-transition-overlay {
+            transform: translateY(0);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s, visibility 0.6s;
+          }
+          .page-transition-overlay.fade-out {
+            transform: translateY(-100%);
+            opacity: 0;
+            visibility: hidden;
+          }
+        {%- endif -%}
+
+        /* 2. Scale Down Transition */
+        {%- if settings.page_transition_style == 'scale-down' -%}
+          .page-transition-overlay {
+            transform: scale(1);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s, visibility 0.6s;
+          }
+          .page-transition-overlay.fade-out {
+            transform: scale(0.95);
+            opacity: 0;
+            visibility: hidden;
+          }
+        {%- endif -%}
+
+        /* Gates defaults - transparent unless active style */
+        .page-transition-gate-left,
+        .page-transition-gate-right,
+        .page-transition-gate-top,
+        .page-transition-gate-bottom {
+          position: absolute;
+          background-color: var(--color-bg, #ffffff);
+          z-index: 1;
+          pointer-events: none;
+          transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* 4. Sliding Vertical Gates */
+        {%- if settings.page_transition_style == 'vertical-split' -%}
+          .page-transition-overlay {
+            background-color: transparent !important;
+          }
+          .page-transition-gate-left {
+            top: 0;
+            left: 0;
+            width: 50vw;
+            height: 100vh;
+            transform: translateX(0);
+          }
+          .page-transition-gate-right {
+            top: 0;
+            right: 0;
+            width: 50vw;
+            height: 100vh;
+            transform: translateX(0);
+          }
+          .page-transition-overlay.fade-out .page-transition-gate-left {
+            transform: translateX(-100%);
+          }
+          .page-transition-overlay.fade-out .page-transition-gate-right {
+            transform: translateX(100%);
+          }
+        {%- endif -%}
+
+        /* 5. Sliding Horizontal Gates */
+        {%- if settings.page_transition_style == 'horizontal-split' -%}
+          .page-transition-overlay {
+            background-color: transparent !important;
+          }
+          .page-transition-gate-top {
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 50vh;
+            transform: translateY(0);
+          }
+          .page-transition-gate-bottom {
+            bottom: 0;
+            left: 0;
+            width: 100vw;
+            height: 50vh;
+            transform: translateY(0);
+          }
+          .page-transition-overlay.fade-out .page-transition-gate-top {
+            transform: translateY(-100%);
+          }
+          .page-transition-overlay.fade-out .page-transition-gate-bottom {
+            transform: translateY(100%);
+          }
+        {%- endif -%}
+
+        /* 6. Circular Iris Zoom Reveal */
+        {%- if settings.page_transition_style == 'circular-clip' -%}
+          .page-transition-overlay {
+            clip-path: circle(150% at 50% 50%);
+            transition: clip-path 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s, visibility 0.8s;
+          }
+          .page-transition-overlay.fade-out {
+            clip-path: circle(0% at 50% 50%);
+            opacity: 0;
+            visibility: hidden;
+          }
+        {%- endif -%}
+
+        /* 3. Spinner Loader Details */
+        .page-transition-spinner {
+          display: none;
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 32px;
+          height: 32px;
+          border: 2px solid rgba(var(--color-border-rgb, 18, 18, 18), 0.15);
+          border-top-color: var(--color-accent, #c5a880);
+          border-radius: 50%;
+          animation: spin-loader-ani 0.8s infinite linear;
+          z-index: 10;
+        }
+
+        @keyframes spin-loader-ani {
+          to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        {%- if settings.page_transition_style == 'center-spinner' -%}
+          .page-transition-spinner {
+            display: block;
+          }
+        {%- endif -%}
+      </style>
+    {%- endif -%}
+
+
+
+    {{ 'global.css' | asset_url | stylesheet_tag }}
+    {{ 'product-card.css' | asset_url | stylesheet_tag }}
+    {{ 'section-cart-drawer.css' | asset_url | stylesheet_tag }}
+  </head>
+
+  <body class="template-{{ template.name }}">
+    {%- if settings.enable_page_transition -%}
+      <div id="PageTransitionOverlay" class="page-transition-overlay page-transition--{{ settings.page_transition_style }}">
+        <div class="page-transition-gate-left"></div>
+        <div class="page-transition-gate-right"></div>
+        <div class="page-transition-gate-top"></div>
+        <div class="page-transition-gate-bottom"></div>
+        <div class="page-transition-spinner"></div>
+      </div>
+    {%- endif -%}
+
+    <a class="skip-to-content-link button visually-hidden" href="#MainContent">
+      Skip to content
+    </a>
+
+    {% section 'announcement-bar' %}
+    {% section 'header' %}
+
+    <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% section 'footer' %}
+
+    {% render 'cart-drawer' %}
+    {% render 'mobile-menu-drawer' %}
+    {% render 'search-drawer' %}
+
+    <script>
+      window.shopUrl = '{{ request.origin }}';
+      window.cartStrings = {
+        error: `{{ 'sections.cart.cart_error' | t }}`,
+        quantityError: `{{ 'sections.cart.cart_quantity_error_html' | t: quantity: '[quantity]' }}`
+      };
+      window.themeSettings = {
+        freeShippingThreshold: {{ settings.freeShippingThreshold | default: settings.free_shipping_threshold | default: 150 }},
+        freeShippingSuccessMsg: `{{ settings.free_shipping_success_msg | escape }}`,
+        freeShippingProgressMsg: `{{ settings.free_shipping_progress_msg | escape }}`
+      };
+    </script>
+    <script src="{{ 'global.js' | asset_url }}" defer></script>
+    
+    <button type="button" id="ScrollToTopBtn" class="scroll-to-top" aria-label="Back to top">
+      <svg class="scroll-circle" viewBox="0 0 100 100">
+        <circle class="scroll-circle__background" cx="50" cy="50" r="46" />
+        <circle class="scroll-circle__progress" cx="50" cy="50" r="46" />
+      </svg>
+      <div class="scroll-to-top__arrow">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+        </svg>
+      </div>
+    </button>
+
+    {%- if settings.enable_page_transition -%}
+      <script>
+        document.addEventListener('DOMContentLoaded', function() {
+          const overlay = document.getElementById('PageTransitionOverlay');
+          if (overlay) {
+            // Hide the loader overlay once DOM is ready
+            overlay.classList.add('fade-out');
+          }
+
+          // Intercept standard link navigation clicks
+          document.addEventListener('click', function(e) {
+            const link = e.target.closest('a');
+            if (!link) return;
+
+            const href = link.getAttribute('href');
+            const target = link.getAttribute('target');
+
+            // Skip page anchors, actions, external URLs, new tab links
+            if (!href || href.startsWith('#') || href.startsWith('javascript:') || href.startsWith('mailto:') || href.startsWith('tel:') || target === '_blank') {
+              return;
+            }
+
+            if (link.hostname !== window.location.hostname) {
+              return;
+            }
+
+            // Exclude Cart drawer buttons, search popups, ajax triggers, or files
+            if (href.includes('/cart/add') || href.includes('checkout') || link.classList.contains('no-transition') || link.classList.contains('js-open-cart') || link.classList.contains('js-search-trigger') || link.getAttribute('data-ajax-add') === 'true') {
+              return;
+            }
+
+            if (overlay) {
+              e.preventDefault();
+              overlay.classList.remove('fade-out');
+              setTimeout(function() {
+                window.location.href = href;
+              }, 450); // duration matching transition out
+            }
+          });
+
+          // Handle browser back cache restoration
+          window.addEventListener('pageshow', function(event) {
+            if (event.persisted && overlay) {
+              overlay.classList.add('fade-out');
+            }
+          });
+        });
+      </script>
+    {%- endif -%}
+
+
+
+    {% section 'mobile-sticky-bar' %}
+    {% section 'age-verifier' %}
+  </body>
+</html>

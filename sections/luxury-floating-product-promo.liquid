@@ -1,0 +1,126 @@
+{{ 'section-luxury-floating-product-promo.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="floating-promo color-{{ section.settings.color_scheme }} section-{{ section.id }}-padding" id="LuxuryFloatingPromo-{{ section.id }}">
+  <div class="section-container-{{ section.settings.container_type }}">
+
+    <div class="floating-promo__wrapper luxury-parallax-container animate-on-scroll">
+      {%- if section.settings.bg_image != blank -%}
+        <img class="floating-promo__img luxury-parallax-img" src="{{ section.settings.bg_image | image_url: width: 1600 }}" alt="Lifestyle promotional look" loading="lazy">
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg floating-promo__img luxury-parallax-img' }}
+      {%- endif -%}
+
+      <!-- Floating Card -->
+      <div class="floating-promo__card">
+        {%- if section.settings.tag != blank -%}
+          <span class="floating-promo__tag">{{ section.settings.tag | escape }}</span>
+        {%- endif -%}
+        
+        {%- assign promo_prod = section.settings.featured_product -%}
+        {%- if promo_prod != blank -%}
+          <h3 class="floating-promo__title">{{ promo_prod.title | escape }}</h3>
+          <span class="floating-promo__price">{{ promo_prod.price | money }}</span>
+          <p class="floating-promo__desc">{{ promo_prod.description | strip_html | truncate: 120 }}</p>
+          
+          <form method="post" action="/cart/add" class="js-quick-add-form" enctype="multipart/form-data">
+            <input type="hidden" name="id" value="{{ promo_prod.selected_or_first_available_variant.id }}">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn-primary w-100 js-quick-add-submit">
+              Purchase Piece
+            </button>
+          </form>
+        {%- else -%}
+          <h3 class="floating-promo__title">Atelier Signature Piece</h3>
+          <span class="floating-promo__price">$1,850.00</span>
+          <p class="floating-promo__desc">Select a featured product in your theme customizer settings to activate direct purchase form.</p>
+          <button type="button" class="btn-primary w-100" disabled>Atelier Piece</button>
+        {%- endif -%}
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Floating Product Promo",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Lifestyle Background Image"
+    },
+    {
+      "type": "product",
+      "id": "featured_product",
+      "label": "Featured Product"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Card Tag",
+      "default": "Maison Limited Edition"
+    },
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" },
+        { "value": "fullwidth", "label": "Full Width (Edge-to-Edge)" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "Floating Product Promo"
+    }
+  ]
+}
+{% endschema %}

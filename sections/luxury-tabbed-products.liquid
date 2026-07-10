@@ -1,0 +1,160 @@
+{{ 'section-luxury-tabbed-products.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-luxury-tabbed-products.js' | asset_url }}" defer="defer"></script>
+
+<section class="tabbed-products-section color-{{ section.settings.color_scheme | default: 'scheme-1' }}" 
+         style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  
+  <div class="section-container-{{ section.settings.container_type }}">
+    
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      <div class="featured-collection__header text-align-center animate-on-scroll" style="margin-bottom: 40px;">
+        {%- if section.settings.subheading != blank -%}
+          <span class="featured-collection__subheading" style="display: block;">{{ section.settings.subheading }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="featured-collection__heading" style="margin: 10px 0 0 0;">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <!-- Tab navigation buttons -->
+    <div class="tabbed-products__tabs animate-on-scroll">
+      {%- for block in section.blocks -%}
+        {%- assign col = block.settings.collection -%}
+        {%- if col != blank -%}
+          <button type="button" class="tabbed-products__tab-btn {% if forloop.first %}active{% endif %}" data-index="{{ forloop.index0 }}">
+            {{ block.settings.tab_title | default: col.title }}
+          </button>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <!-- Grids container -->
+    <div class="tabbed-products__grids-wrapper">
+      {%- for block in section.blocks -%}
+        {%- assign col = block.settings.collection -%}
+        {%- if col != blank -%}
+          <div class="tabbed-products__grid {% if forloop.first %}active{% endif %} animate-on-scroll" data-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+            {%- for product in col.products limit: section.settings.products_to_show -%}
+              {% render 'product-card', product: product, card_layout: section.settings.card_layout_override %}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Luxury Tabbed Products",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" },
+        { "value": "fullwidth", "label": "Full Width (Edge-to-Edge)" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Featured Selections"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop by Room"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 4,
+      "max": 12,
+      "step": 4,
+      "label": "Products to Show per Tab",
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "card_layout_override",
+      "label": "Product Card Layout Style",
+      "options": [
+        { "value": "global", "label": "Use Theme Settings Default" },
+        { "value": "minimal", "label": "Minimal Clean (Center Text)" },
+        { "value": "classic", "label": "Classic Boxed" },
+        { "value": "luxury-overlay", "label": "Luxury Text Overlay on Hover" },
+        { "value": "style-1", "label": "Maison Frame Border Style" },
+        { "value": "style-2", "label": "Maison Slide-up Glass Banner" },
+        { "value": "style-3", "label": "Maison Creative Asymmetric Shape" },
+        { "value": "style-4", "label": "Maison Floating Shadow Card" },
+        { "value": "style-5", "label": "Maison Vertical Stripe Accent" },
+        { "value": "style-6", "label": "Maison Underlined Editorial Text" }
+      ],
+      "default": "global"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Collection Tab",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "tab_title",
+          "label": "Custom Tab Title",
+          "info": "Overrides default collection title"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Tabbed Products",
+      "blocks": [
+        { "type": "tab" },
+        { "type": "tab" }
+      ]
+    }
+  ]
+}
+{% endschema %}

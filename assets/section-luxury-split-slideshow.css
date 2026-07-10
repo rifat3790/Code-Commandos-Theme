@@ -1,0 +1,121 @@
+.split-slideshow-section {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  overflow: hidden;
+}
+
+.split-slideshow__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  border: none;
+  border-radius: var(--image-border-radius);
+  overflow: hidden;
+}
+
+@media (max-width: 991px) {
+  .split-slideshow__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Left Half Slideshow Gallery */
+.split-slideshow__gallery {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background-color: #fafafa;
+  overflow: hidden;
+}
+
+@media (max-width: 991px) {
+  .split-slideshow__gallery {
+    aspect-ratio: 4/3;
+  }
+}
+
+.split-slideshow__slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), visibility 1s;
+  z-index: 1;
+}
+
+.split-slideshow__slide.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+.split-slideshow__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 8s ease;
+}
+
+.split-slideshow__slide.active img {
+  transform: scale(1.05);
+}
+
+/* Right Half Content Panel */
+.split-slideshow__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px;
+  box-sizing: border-box;
+  z-index: 5;
+  background-color: rgba(var(--color-border-rgb, 229, 229, 229), 0.1);
+}
+
+@media (max-width: 768px) {
+  .split-slideshow__content {
+    padding: 30px;
+  }
+}
+
+.split-slideshow__content-wrapper {
+  max-width: 450px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.split-slideshow__subtitle {
+  font-style: italic;
+  font-size: var(--font-size-body);
+  color: var(--color-accent);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.split-slideshow__title {
+  font-size: var(--font-size-h2);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  line-height: 1.3;
+  margin: 0 0 20px 0;
+  color: var(--color-text);
+}
+
+.split-slideshow__text {
+  font-size: var(--font-size-body);
+  line-height: 1.7;
+  opacity: 0.8;
+  margin: 0 0 35px 0;
+}
+
+.split-slideshow__btn {
+  padding: 14px 40px;
+  font-size: var(--font-size-button);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-block;
+}

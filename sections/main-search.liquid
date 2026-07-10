@@ -1,0 +1,197 @@
+{{ 'section-main-collection.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  .search-page-header {
+    text-align: center;
+    padding: 80px 0 20px;
+  }
+  .search-page-title {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-h1);
+    font-weight: var(--font-weight-h1);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    letter-spacing: 0.05em;
+  }
+  .search-page__form-wrapper {
+    max-width: 600px;
+    margin: 0 auto 40px;
+    position: relative;
+  }
+  .search-page__form {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(var(--color-border-rgb), 0.3);
+    transition: border-color 0.4s ease;
+  }
+  .search-page__form:focus-within {
+    border-color: var(--color-accent);
+  }
+  .search-page__input {
+    width: 100%;
+    border: none !important;
+    background: none !important;
+    font-size: 16px;
+    padding: 15px 0;
+    color: var(--color-text);
+    outline: none !important;
+    font-family: var(--font-body);
+    letter-spacing: 0.05em;
+  }
+  .search-page__btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-text);
+    padding: 10px;
+    transition: color 0.3s ease;
+  }
+  .search-page__btn:hover {
+    color: var(--color-accent);
+  }
+  .search-page__meta {
+    font-size: var(--font-size-body);
+    opacity: 0.7;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+{%- endstyle -%}
+
+<section class="main-search-section" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="section-container-{{ section.settings.container_type }}">
+    
+    <div class="search-page-header animate-on-scroll">
+      <h1 class="search-page-title">
+        {%- if search.performed -%}
+          Search Results
+        {%- else -%}
+          Search Catalog
+        {%- endif -%}
+      </h1>
+      
+      <div class="search-page__form-wrapper">
+        <form action="/search" method="get" role="search" class="search-page__form">
+          <input type="text" name="q" value="{{ search.terms | escape }}" placeholder="Search our catalog..." class="search-page__input">
+          <button type="submit" class="search-page__btn" aria-label="Submit search">
+            {% render 'icons', icon: 'search' %}
+          </button>
+        </form>
+      </div>
+
+      {%- if search.performed -%}
+        <div class="search-page__meta">
+          {{ search.results_count }} results found for "{{ search.terms | escape }}"
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if search.performed -%}
+      {%- paginate search.results by 12 -%}
+        <div class="collection-products-wrapper">
+          <div class="luxury-grid collection-grid animate-on-scroll">
+            {%- if search.results.size > 0 -%}
+              {%- for item in search.results -%}
+                {%- if item.object_type == 'product' -%}
+                  {% render 'product-card', product: item, card_layout: section.settings.card_layout_override %}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- else -%}
+              <p class="text-align-center" style="grid-column: 1/-1; padding: 40px 0; opacity: 0.6; letter-spacing: 0.1em; text-transform: uppercase;">No products matched your search queries.</p>
+            {%- endif -%}
+          </div>
+
+          {%- if paginate.pages > 1 -%}
+            <div class="pagination-container animate-on-scroll">
+              <nav class="pagination" role="navigation">
+                <ul class="pagination-list">
+                  {%- if paginate.previous -%}
+                    <li>
+                      <a href="{{ paginate.previous.url }}" class="pagination-link">
+                        {% render 'icons', icon: 'chevron-left' %}
+                      </a>
+                    </li>
+                  {%- endif -%}
+
+                  {%- for part in paginate.parts -%}
+                    <li>
+                      {%- if part.is_link -%}
+                        <a href="{{ part.url }}" class="pagination-link">{{ part.title }}</a>
+                      {%- else -%}
+                        <span class="pagination-link {% if part.title == paginate.current_page %}active{% endif %}">{{ part.title }}</span>
+                      {%- endif -%}
+                    </li>
+                  {%- endfor -%}
+
+                  {%- if paginate.next -%}
+                    <li>
+                      <a href="{{ paginate.next.url }}" class="pagination-link">
+                        {% render 'icons', icon: 'chevron-right' %}
+                      </a>
+                    </li>
+                  {%- endif -%}
+                </ul>
+              </nav>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endpaginate -%}
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Search Results",
+  "settings": [
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "card_layout_override",
+      "label": "Product Card Layout Style",
+      "options": [
+        { "value": "global", "label": "Use Theme Settings Default" },
+        { "value": "minimal", "label": "Minimal Clean (Center Text)" },
+        { "value": "classic", "label": "Classic Boxed" },
+        { "value": "luxury-overlay", "label": "Luxury Text Overlay on Hover" },
+        { "value": "style-1", "label": "Maison Frame Border Style" },
+        { "value": "style-2", "label": "Maison Slide-up Glass Banner" },
+        { "value": "style-3", "label": "Maison Creative Asymmetric Shape" },
+        { "value": "style-4", "label": "Maison Floating Shadow Card" },
+        { "value": "style-5", "label": "Maison Vertical Stripe Accent" },
+        { "value": "style-6", "label": "Maison Underlined Editorial Text" }
+      ],
+      "default": "global"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    }
+  ]
+}
+{% endschema %}

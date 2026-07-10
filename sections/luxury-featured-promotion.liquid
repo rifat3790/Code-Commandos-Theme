@@ -1,0 +1,167 @@
+{{ 'section-luxury-featured-promotion.css' | asset_url | stylesheet_tag }}
+
+<section class="featured-promotion-section color-{{ section.settings.color_scheme | default: 'scheme-1' }}" 
+         style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  
+  <div class="section-container-{{ section.settings.container_type }}">
+    <div class="promo__container">
+      
+      <!-- Left: Visual elements -->
+      <div class="promo__visual animate-on-scroll">
+        {%- if section.settings.image != blank -%}
+          <img src="{{ section.settings.image | image_url: width: 1000 }}" alt="{{ section.settings.heading | escape }}" loading="lazy">
+        {%- else -%}
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+
+        <!-- Floating Glass Card -->
+        {%- if section.settings.float_title != blank or section.settings.float_desc != blank -%}
+          <div class="promo__float-card">
+            {%- if section.settings.float_title != blank -%}
+              <h4 class="promo__float-title">{{ section.settings.float_title }}</h4>
+            {%- endif -%}
+            {%- if section.settings.float_desc != blank -%}
+              <p class="promo__float-desc">{{ section.settings.float_desc }}</p>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Right: Narrative content details -->
+      <div class="promo__content animate-on-scroll">
+        {%- if section.settings.subheading != blank -%}
+          <span class="promo__subtitle">{{ section.settings.subheading }}</span>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h2 class="promo__title">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.text != blank -%}
+          <p class="promo__text">{{ section.settings.text }}</p>
+        {%- endif -%}
+
+        <div class="promo__cta-group">
+          {%- if section.settings.btn_1_label != blank -%}
+            <a href="{{ section.settings.btn_1_url | default: '#' }}" class="btn-primary promo__btn">
+              {{ section.settings.btn_1_label }}
+            </a>
+          {%- endif -%}
+          {%- if section.settings.btn_2_label != blank -%}
+            <a href="{{ section.settings.btn_2_url | default: '#' }}" class="btn-secondary promo__btn">
+              {{ section.settings.btn_2_label }}
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Promotion",
+  "settings": [
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" },
+        { "value": "fullwidth", "label": "Full Width (Edge-to-Edge)" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Promotional Image"
+    },
+    {
+      "type": "text",
+      "id": "float_title",
+      "label": "Floating Card Title",
+      "default": "LIMITED EDITION"
+    },
+    {
+      "type": "text",
+      "id": "float_desc",
+      "label": "Floating Card Description",
+      "default": "Only 50 hand-numbered pieces available worldwide."
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Exclusive Release"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Heritage Capsule"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Description Text",
+      "default": "A celebration of traditional craftsmanship, our heritage capsule combines luxury organic wool with bespoke horn buttons, designed for modern silhouettes."
+    },
+    {
+      "type": "text",
+      "id": "btn_1_label",
+      "label": "Button 1 Label",
+      "default": "Explore Campaign"
+    },
+    {
+      "type": "url",
+      "id": "btn_1_url",
+      "label": "Button 1 URL"
+    },
+    {
+      "type": "text",
+      "id": "btn_2_label",
+      "label": "Button 2 Label",
+      "default": "Discover Collection"
+    },
+    {
+      "type": "url",
+      "id": "btn_2_url",
+      "label": "Button 2 URL"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 80
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Promotion"
+    }
+  ]
+}
+{% endschema %}

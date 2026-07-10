@@ -1,0 +1,170 @@
+{{ 'section-testimonials.css' | asset_url | stylesheet_tag }}
+
+<section class="testimonials-section" 
+         style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px; background-color: {{ section.settings.section_bg }};"
+         data-section-id="{{ section.id }}">
+  
+  <div class="section-container-{{ section.settings.container_type }}">
+    
+    <!-- Testimonial Grid/Slider -->
+    <div class="testimonials__wrapper animate-on-scroll">
+      {%- for block in section.blocks -%}
+        <div class="testimonial-slide {% if forloop.first %}active{% endif %}" {{ block.shopify_attributes }}>
+          
+          <!-- Star Ratings -->
+          <div class="testimonial__stars">
+            {%- assign rating = block.settings.stars | default: 5 -%}
+            {%- for i in (1..rating) -%}
+              {% render 'icons', icon: 'star' %}
+            {%- endfor -%}
+          </div>
+
+          <!-- Quote -->
+          <blockquote class="testimonial__quote">
+            "{{ block.settings.quote | escape }}"
+          </blockquote>
+
+          <!-- Author Info -->
+          <cite class="testimonial__author">
+            <span class="author-name">{{ block.settings.author | escape }}</span>
+            {%- if block.settings.author_title != blank -%}
+              <span class="author-title">{{ block.settings.author_title | escape }}</span>
+            {%- endif -%}
+          </cite>
+
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <!-- Manual controls (Luxury minimal dots indicator) -->
+    {%- if section.blocks.size > 1 -%}
+      <div class="testimonials__controls text-align-center">
+        {%- for block in section.blocks -%}
+          <button type="button" 
+                  class="testimonial-dot {% if forloop.first %}active{% endif %}" 
+                  data-index="{{ forloop.index0 }}"
+                  aria-label="View testimonial slide {{ forloop.index }}">
+          </button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('.testimonials-section');
+    
+    sections.forEach(section => {
+      const slides = section.querySelectorAll('.testimonial-slide');
+      const dots = section.querySelectorAll('.testimonial-dot');
+      
+      if (slides.length <= 1) return;
+
+      dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+          const index = parseInt(dot.getAttribute('data-index'));
+          
+          // Reset states
+          slides.forEach(s => s.classList.remove('active'));
+          dots.forEach(d => d.classList.remove('active'));
+          
+          // Set active state
+          slides[index].classList.add('active');
+          dot.classList.add('active');
+        });
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Luxury Testimonials",
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" },
+        { "value": "fullwidth", "label": "Full Width (Edge-to-Edge)" }
+      ],
+      "default": "container"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 100
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Review Item",
+      "settings": [
+        {
+          "type": "range",
+          "id": "stars",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Star Rating Count",
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote Text",
+          "default": "The design quality, luxury texture, and client support are outstanding. Every detail is carefully considered, creating a truly premium experience."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author Name",
+          "default": "Charlotte Vane"
+        },
+        {
+          "type": "text",
+          "id": "author_title",
+          "label": "Author Subtitle / Company",
+          "default": "Luxury Collector"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Testimonials",
+      "blocks": [
+        { "type": "testimonial" },
+        { "type": "testimonial" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,9 @@
+<div class="builder-video-block animate-on-scroll">
+  {%- if block.settings.video_url != blank -%}
+    <video class="builder-video-block__el" autoplay loop muted playsinline>
+      <source src="{{ block.settings.video_url }}" type="video/mp4">
+    </video>
+  {%- else -%}
+    {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg builder-video-block__el' }}
+  {%- endif -%}
+</div>

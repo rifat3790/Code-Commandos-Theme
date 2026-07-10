@@ -1,0 +1,168 @@
+{{ 'section-luxury-collection-list.css' | asset_url | stylesheet_tag }}
+
+<section class="collection-list-section color-{{ section.settings.color_scheme | default: 'scheme-1' }}" 
+         style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  
+  <div class="section-container-{{ section.settings.container_type }}">
+    
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      <div class="featured-collection__header text-align-center animate-on-scroll" style="margin-bottom: 50px;">
+        {%- if section.settings.subheading != blank -%}
+          <span class="featured-collection__subheading" style="display: block;">{{ section.settings.subheading }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="featured-collection__heading" style="margin: 10px 0 0 0;">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="collection-list__grid animate-on-scroll" style="--columns-count: {{ section.settings.columns }};">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign col = block.settings.collection
+          assign col_image = block.settings.image | default: col.featured_image
+          assign col_title = block.settings.title | default: col.title
+        -%}
+        
+        <a href="{{ col.url | default: '#' }}" 
+           class="collection-list__card collection-list__card--{{ section.settings.card_shape }}" 
+           {{ block.shopify_attributes }}>
+          
+          <div class="collection-list__image-wrapper">
+            {%- if col_image != blank -%}
+              <img src="{{ col_image | image_url: width: 400 }}" alt="{{ col_title | escape }}" loading="lazy">
+            {%- else -%}
+              {{ 'collection-' | append: forloop.index | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+
+          <h3 class="collection-list__title">{{ col_title | default: 'Maison Collection' }}</h3>
+          
+          {%- if section.settings.show_product_count and col != blank -%}
+            <span class="collection-list__count">{{ col.all_products_count }} {{ 'templates.contact.form.post' | default: 'pieces' }}</span>
+          {%- endif -%}
+
+        </a>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Luxury Collection List",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" },
+        { "value": "fullwidth", "label": "Full Width (Edge-to-Edge)" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Luxury Curations"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop by Collection"
+    },
+    {
+      "type": "select",
+      "id": "card_shape",
+      "label": "Card Shape Layout",
+      "options": [
+        { "value": "rect", "label": "Rectangular Box" },
+        { "value": "circle", "label": "Circular Portrait" }
+      ],
+      "default": "circle"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "label": "Columns Count (Desktop)",
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_count",
+      "label": "Show Pieces Count",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_item",
+      "name": "Collection Item",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom Image",
+          "info": "Overrides default collection image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Custom Title"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Collection List",
+      "blocks": [
+        { "type": "collection_item" },
+        { "type": "collection_item" },
+        { "type": "collection_item" },
+        { "type": "collection_item" }
+      ]
+    }
+  ]
+}
+{% endschema %}

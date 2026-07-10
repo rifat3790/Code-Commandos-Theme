@@ -1,0 +1,172 @@
+{{ 'section-featured-collection.css' | asset_url | stylesheet_tag }}
+
+<section class="featured-collection color-{{ section.settings.color_scheme | default: 'scheme-1' }}" 
+         style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;"
+         data-section-id="{{ section.id }}">
+  
+  <div class="section-container-{{ section.settings.container_type }}">
+    
+    <!-- Title & Subtitle Header -->
+    <div class="featured-collection__header animate-on-scroll" style="text-align: {{ section.settings.text_alignment | default: 'center' }}; margin-bottom: 40px;">
+      {%- if section.settings.subheading != blank -%}
+        <span class="featured-collection__subheading" style="display: block;">{{ section.settings.subheading }}</span>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="featured-collection__heading" style="margin: 10px 0 0 0;">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.description != blank -%}
+        <div class="featured-collection__description rte" style="margin-top: 15px; opacity: 0.75; font-size: 14px; max-width: 700px; {% if section.settings.text_alignment == 'center' or section.settings.text_alignment == blank %}margin-left: auto; margin-right: auto;{% endif %}">
+          {{ section.settings.description }}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Products Loop grid/carousel wrapper -->
+    <div class="featured-collection__wrapper">
+      {%- liquid
+        assign selected_collection = section.settings.collection
+        assign limit = section.settings.products_to_show
+      -%}
+
+      <div class="luxury-grid featured-collection__grid animate-on-scroll">
+        {%- if selected_collection != blank and selected_collection.products.size > 0 -%}
+          {%- for prod in selected_collection.products limit: limit -%}
+            {% render 'product-card', product: prod, card_layout: section.settings.card_layout_override %}
+          {%- endfor -%}
+        {%- else -%}
+          <!-- Placeholder Loops -->
+          {%- for i in (1..limit) -%}
+            {% render 'product-card', product: blank, card_layout: section.settings.card_layout_override %}
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Optional bottom button -->
+    {%- if section.settings.show_view_all and selected_collection != blank -%}
+      <div class="featured-collection__bottom text-align-center animate-on-scroll" style="margin-top: 50px;">
+        <a href="{{ selected_collection.url }}" class="btn-secondary">
+          View Collection
+        </a>
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Collection",
+  "settings": [
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" },
+        { "value": "fullwidth", "label": "Full Width (Edge-to-Edge)" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Selected Pieces"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Featured Collections"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Section Description"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "label": "Products to Show",
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "card_layout_override",
+      "label": "Product Card Layout Style",
+      "options": [
+        { "value": "global", "label": "Use Theme Settings Default" },
+        { "value": "minimal", "label": "Minimal Clean (Center Text)" },
+        { "value": "classic", "label": "Classic Boxed" },
+        { "value": "luxury-overlay", "label": "Luxury Text Overlay on Hover" },
+        { "value": "style-1", "label": "Maison Frame Border Style" },
+        { "value": "style-2", "label": "Maison Slide-up Glass Banner" },
+        { "value": "style-3", "label": "Maison Creative Asymmetric Shape" },
+        { "value": "style-4", "label": "Maison Floating Shadow Card" },
+        { "value": "style-5", "label": "Maison Vertical Stripe Accent" },
+        { "value": "style-6", "label": "Maison Underlined Editorial Text" }
+      ],
+      "default": "global"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show View All Button",
+      "default": true
+    },
+
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 80
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collection"
+    }
+  ]
+}
+{% endschema %}

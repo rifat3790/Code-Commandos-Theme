@@ -1,0 +1,161 @@
+.hotspots__wrapper {
+  width: 100%;
+  position: relative;
+}
+
+.hotspot-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+}
+
+.hotspot-pin__btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #000000;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  z-index: 2;
+  transition: transform 0.3s ease;
+}
+
+.hotspot-pin__btn:hover {
+  transform: scale(1.1);
+}
+
+.hotspot-pin__icon {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.hotspot-pin__pulse {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 50%;
+  border: 1px solid #ffffff;
+  opacity: 0.8;
+  animation: hotspotPulse 2s infinite ease-out;
+  pointer-events: none;
+}
+
+@keyframes hotspotPulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* Hotspot Card popover */
+.hotspot-card {
+  position: absolute;
+  width: 250px;
+  background-color: var(--color-bg);
+  border: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 10;
+  padding: 15px;
+  border-radius: var(--image-border-radius);
+}
+
+/* Handle popup hover */
+.hotspot-pin:hover .hotspot-card,
+.hotspot-pin:focus-within .hotspot-card {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Positions relative to pin */
+.hotspot-card--top {
+  bottom: calc(100% + 15px);
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+}
+.hotspot-pin:hover .hotspot-card--top {
+  transform: translateX(-50%) translateY(0);
+}
+
+.hotspot-card--bottom {
+  top: calc(100% + 15px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+}
+.hotspot-pin:hover .hotspot-card--bottom {
+  transform: translateX(-50%) translateY(0);
+}
+
+.hotspot-card--left {
+  right: calc(100% + 15px);
+  top: 50%;
+  transform: translateY(-50%) translateX(10px);
+}
+.hotspot-pin:hover .hotspot-card--left {
+  transform: translateY(-50%) translateX(0);
+}
+
+.hotspot-card--right {
+  left: calc(100% + 15px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-10px);
+}
+.hotspot-pin:hover .hotspot-card--right {
+  transform: translateY(-50%) translateX(0);
+}
+
+.hotspot-card__content {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.hotspot-card__content img {
+  width: 60px;
+  height: 75px;
+  object-fit: cover;
+  background-color: #fafafa;
+  border-radius: calc(var(--image-border-radius) / 2);
+}
+
+.hotspot-card__info {
+  flex-grow: 1;
+}
+
+.hotspot-card__info h4 {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 5px 0;
+  color: var(--color-text);
+}
+
+.hotspot-card__info p {
+  font-family: var(--font-body);
+  font-size: 12px;
+  margin: 0 0 10px 0;
+  font-weight: 500;
+  color: var(--color-accent);
+}
+
+.hotspot-card__link {
+  display: inline-block;
+  padding: 6px 14px;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+}

@@ -1,0 +1,73 @@
+/* Luxury Brand DNA Features Stylesheet */
+.brand-dna {
+  width: 100%;
+}
+
+.brand-dna__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+@media (max-width: 991px) {
+  .brand-dna__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+}
+
+@media (max-width: 576px) {
+  .brand-dna__grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    text-align: center;
+  }
+}
+
+.brand-dna__item {
+  position: relative;
+  padding-bottom: 20px;
+  cursor: pointer;
+}
+
+.brand-dna__item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 30px;
+  height: 1px;
+  background-color: var(--color-accent);
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brand-dna__item:hover::after {
+  width: 100%;
+}
+
+.brand-dna__icon-wrapper {
+  color: var(--color-accent);
+  margin-bottom: 20px;
+  display: inline-flex;
+}
+
+.brand-dna__icon-wrapper svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.5px;
+}
+
+.brand-dna__title {
+  font-size: var(--font-size-h4);
+  margin: 0 0 10px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-primary);
+}
+
+.brand-dna__desc {
+  font-size: var(--font-size-body);
+  line-height: 1.6;
+  opacity: 0.75;
+  margin: 0;
+}

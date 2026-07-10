@@ -1,0 +1,103 @@
+{{ 'section-age-verifier.css' | asset_url | stylesheet_tag }}
+
+{%- if section.settings.enable_age_verifier -%}
+  <div class="age-verifier-overlay color-{{ section.settings.color_scheme | default: 'scheme-2' }}" id="AgeVerifierOverlay">
+    <div class="age-verifier__card">
+      
+      <div class="age-verifier__logo">
+        {{ shop.name }}
+      </div>
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="age-verifier__title">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.text != blank -%}
+        <p class="age-verifier__text">{{ section.settings.text }}</p>
+      {%- endif -%}
+
+      <div class="age-verifier__btn-group">
+        <button type="button" class="age-verifier__btn age-verifier__btn--confirm" id="AgeVerifierConfirm">
+          {{ section.settings.btn_confirm_label | default: 'Yes, I am 18+' }}
+        </button>
+        <button type="button" class="age-verifier__btn age-verifier__btn--exit" id="AgeVerifierExit">
+          {{ section.settings.btn_exit_label | default: 'Exit' }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const isVerified = localStorage.getItem('age_verified_maison');
+      const overlay = document.getElementById('AgeVerifierOverlay');
+      const confirmBtn = document.getElementById('AgeVerifierConfirm');
+      const exitBtn = document.getElementById('AgeVerifierExit');
+
+      if (!isVerified && overlay) {
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      if (confirmBtn && overlay) {
+        confirmBtn.addEventListener('click', () => {
+          localStorage.setItem('age_verified_maison', 'true');
+          overlay.classList.remove('active');
+          document.body.style.overflow = '';
+        });
+      }
+
+      if (exitBtn) {
+        exitBtn.addEventListener('click', () => {
+          window.location.href = 'https://www.google.com';
+        });
+      }
+    });
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Age Verifier",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_age_verifier",
+      "label": "Enable Age Verifier",
+      "default": false,
+      "info": "Prompts users to verify age on first entry."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Confirm Your Age"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Verification Text",
+      "default": "You must be 18 years of age or older to enter our exclusive luxury catalog collections. Please verify to continue."
+    },
+    {
+      "type": "text",
+      "id": "btn_confirm_label",
+      "label": "Confirm Button Label",
+      "default": "Yes, I am 18+"
+    },
+    {
+      "type": "text",
+      "id": "btn_exit_label",
+      "label": "Exit Button Label",
+      "default": "Exit"
+    }
+  ]
+}
+{% endschema %}

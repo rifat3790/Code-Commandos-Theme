@@ -1,0 +1,201 @@
+{{ 'section-luxury-circular-showreel.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-luxury-circular-showreel.js' | asset_url }}" defer="defer"></script>
+
+<section class="circular-showreel-section color-{{ section.settings.color_scheme | default: 'scheme-1' }}" 
+         style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  
+  <div class="section-container-{{ section.settings.container_type }}">
+    
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      <div class="featured-collection__header text-align-center animate-on-scroll" style="margin-bottom: 60px;">
+        {%- if section.settings.subheading != blank -%}
+          <span class="featured-collection__subheading" style="display: block;">{{ section.settings.subheading }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="featured-collection__heading" style="margin: 10px 0 0 0;">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="showreel__grid">
+      
+      <!-- Left Column: Circular rotating element -->
+      <div class="showreel__circle-wrapper animate-on-scroll">
+        
+        <div class="showreel__circle-track">
+          {%- for block in section.blocks -%}
+            <div class="showreel__circle-node" data-index="{{ forloop.index0 }}">
+              {%- if block.settings.node_image != blank -%}
+                <img src="{{ block.settings.node_image | image_url: width: 150 }}" alt="Node highlight" loading="lazy">
+              {%- else -%}
+                {{ 'product-' | append: forloop.index | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <!-- Center Image Display -->
+        <div class="showreel__center-display">
+          {%- for block in section.blocks -%}
+            <img src="{{ block.settings.node_image | image_url: width: 400 }}" 
+                 alt="Highlight active detail" 
+                 class="{% if forloop.first %}active{% endif %}" 
+                 data-index="{{ forloop.index0 }}" 
+                 loading="lazy">
+          {%- endfor -%}
+        </div>
+
+      </div>
+
+      <!-- Right Column: Interactive Details slides -->
+      <div class="showreel__content animate-on-scroll">
+        
+        <div class="showreel__slides-wrapper">
+          {%- for block in section.blocks -%}
+            <div class="showreel__slide-info {% if forloop.first %}active{% endif %}" data-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+              {%- if block.settings.slide_subheading != blank -%}
+                <span class="showreel__slide-subtitle">{{ block.settings.slide_subheading }}</span>
+              {%- endif -%}
+              {%- if block.settings.title != blank -%}
+                <h3 class="showreel__slide-title">{{ block.settings.title }}</h3>
+              {%- endif -%}
+              {%- if block.settings.text != blank -%}
+                <p class="showreel__slide-text">{{ block.settings.text }}</p>
+              {%- endif -%}
+              {%- if block.settings.btn_label != blank -%}
+                <a href="{{ block.settings.url | default: '#' }}" class="btn-primary showreel__slide-btn">
+                  {{ block.settings.btn_label }}
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <!-- Arrows controls -->
+        {%- if section.blocks.size > 1 -%}
+          <div class="showreel__controls">
+            <button type="button" class="showreel__control-btn js-showreel-prev" aria-label="Previous slide">
+              &larr;
+            </button>
+            <button type="button" class="showreel__control-btn js-showreel-next" aria-label="Next slide">
+              &rarr;
+            </button>
+          </div>
+        {%- endif -%}
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Luxury Circular Showreel",
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" },
+        { "value": "fullwidth", "label": "Full Width (Edge-to-Edge)" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Atelier Focus"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Craft Showreel"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "showreel_slide",
+      "name": "Showreel Slide",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Slide Title",
+          "default": "Couture Silks"
+        },
+        {
+          "type": "image_picker",
+          "id": "node_image",
+          "label": "Node & Preview Image"
+        },
+        {
+          "type": "text",
+          "id": "slide_subheading",
+          "label": "Slide Subheading",
+          "default": "Premium Fabric"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description Text",
+          "default": "Woven by traditional looms in northern Italy, our couture silk carries a weight and sheen that is truly timeless."
+        },
+        {
+          "type": "text",
+          "id": "btn_label",
+          "label": "Button Label",
+          "default": "View Fabrics"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Button URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Circular Showreel",
+      "blocks": [
+        { "type": "showreel_slide", "settings": { "title": "Couture Silks" } },
+        { "type": "showreel_slide", "settings": { "title": "Bespoke Leathers", "slide_subheading": "Premium Skins" } },
+        { "type": "showreel_slide", "settings": { "title": "Fine Cashmere", "slide_subheading": "Luxury Wools" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,186 @@
+<section class="collection-split-section color-{{ section.settings.color_scheme | default: 'scheme-1' }}" 
+         style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  
+  <div class="section-container-{{ section.settings.container_type }}">
+    
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      <div class="featured-collection__header text-align-center animate-on-scroll" style="margin-bottom: 50px;">
+        {%- if section.settings.subheading != blank -%}
+          <span class="featured-collection__subheading" style="display: block;">{{ section.settings.subheading }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="featured-collection__heading" style="margin: 10px 0 0 0;">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="collection-split__grid {% if section.settings.asymmetric %}collection-split__grid--asymmetric{% endif %}">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign col = block.settings.collection
+          assign col_image = block.settings.image | default: col.featured_image
+          assign col_title = block.settings.title | default: col.title
+        -%}
+        
+        <div class="collection-split__item block-item-{{ block.id }} animate-on-scroll" {{ block.shopify_attributes }}>
+          <div class="collection-split__image-wrapper hover-zoom-container" style="border-radius: var(--image-border-radius); overflow: hidden;">
+            {%- if col_image != blank -%}
+              <img src="{{ col_image | image_url: width: 1000 }}" alt="{{ col_title | escape }}" loading="lazy">
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+            
+            <div class="collection-split__overlay" style="background: rgba(0,0,0,{{ block.settings.overlay_opacity | divided_by: 100.0 }});"></div>
+            
+            <div class="collection-split__content text-align-{{ block.settings.alignment }}">
+              {%- if block.settings.subheading != blank -%}
+                <span class="collection-split__subtitle">{{ block.settings.subheading }}</span>
+              {%- endif -%}
+              {%- if col_title != blank -%}
+                <h3 class="collection-split__title">{{ col_title }}</h3>
+              {%- endif -%}
+              {%- if block.settings.btn_label != blank -%}
+                <a href="{{ col.url | default: '#' }}" class="btn-primary collection-split__btn">
+                  {{ block.settings.btn_label }}
+                </a>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+{{ 'section-luxury-collection-split.css' | asset_url | stylesheet_tag }}
+
+{% schema %}
+{
+  "name": "Luxury Split Collection",
+  "max_blocks": 2,
+  "settings": [
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" },
+        { "value": "fullwidth", "label": "Full Width (Edge-to-Edge)" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Premium Curations"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Maison Editions"
+    },
+    {
+      "type": "checkbox",
+      "id": "asymmetric",
+      "label": "Asymmetric Grid Layout",
+      "default": true,
+      "info": "Align columns with luxury off-balance widths on desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection Card",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom Image",
+          "info": "Overrides default collection image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Custom Title"
+        },
+        {
+          "type": "text",
+          "id": "subheading",
+          "label": "Cursive Subheading",
+          "default": "The Collection"
+        },
+        {
+          "type": "text",
+          "id": "btn_label",
+          "label": "Button Label",
+          "default": "Discover"
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Text Alignment",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "min": 0,
+          "max": 80,
+          "step": 5,
+          "unit": "%",
+          "label": "Overlay Opacity",
+          "default": 30
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Split Collection",
+      "blocks": [
+        { "type": "collection" },
+        { "type": "collection" }
+      ]
+    }
+  ]
+}
+{% endschema %}

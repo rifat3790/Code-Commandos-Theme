@@ -1,0 +1,149 @@
+{{ 'section-luxury-hover-reveal-menu.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-luxury-hover-reveal-menu.js' | asset_url }}" defer="defer"></script>
+
+<section class="hover-reveal-menu-section color-{{ section.settings.color_scheme | default: 'scheme-1' }}" 
+         style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  
+  <div class="section-container-{{ section.settings.container_type }}">
+    
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      <div class="featured-collection__header text-align-center animate-on-scroll" style="margin-bottom: 60px;">
+        {%- if section.settings.subheading != blank -%}
+          <span class="featured-collection__subheading" style="display: block;">{{ section.settings.subheading }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="featured-collection__heading" style="margin: 10px 0 0 0;">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="reveal-menu__container">
+      
+      <!-- Left: Menu vertical list -->
+      <div class="reveal-menu__list animate-on-scroll">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.title != blank -%}
+            <a href="{{ block.settings.url | default: '#' }}" 
+               class="reveal-menu__item" 
+               data-index="{{ forloop.index0 }}" 
+               {{ block.shopify_attributes }}>
+              
+              <div class="reveal-menu__label">
+                <span class="reveal-menu__num">0{{ forloop.index }} /</span>
+                <span class="reveal-menu__title">{{ block.settings.title }}</span>
+              </div>
+              
+              <span class="reveal-menu__arrow">&rarr;</span>
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <!-- Right: Floating visual reveal element -->
+      <div class="reveal-menu__preview-container animate-on-scroll">
+        {%- for block in section.blocks -%}
+          <img src="{{ block.settings.image | image_url: width: 1000 }}" 
+               alt="{{ block.settings.title | escape }}" 
+               class="reveal-menu__preview-image {% if forloop.first %}active{% endif %}" 
+               data-index="{{ forloop.index0 }}" 
+               loading="lazy">
+        {%- endfor -%}
+        <div class="reveal-menu__preview-overlay"></div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Luxury Hover Reveal Menu",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" },
+        { "value": "fullwidth", "label": "Full Width (Edge-to-Edge)" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Atelier Categories"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Curated Collections"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu_item",
+      "name": "Menu Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Item Name",
+          "default": "SILK CREATIONS"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Reveal Image"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Hover Reveal Menu",
+      "blocks": [
+        { "type": "menu_item", "settings": { "title": "Silk Creations" } },
+        { "type": "menu_item", "settings": { "title": "Atelier Leathers" } },
+        { "type": "menu_item", "settings": { "title": "Couture Silhouettes" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

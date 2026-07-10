@@ -1,0 +1,48 @@
+{% comment %}
+  Renders a single product item inside the Bundle Section.
+  Accepts:
+  - product: {Object} Shopify Product Object
+  - index: {Integer} Card Index
+{% endcomment %}
+
+<div class="bundle-item-card" data-index="{{ index }}" data-price="{{ product.selected_or_first_available_variant.price }}">
+  
+  <!-- Checkbox Selector -->
+  <label class="bundle-item-checkbox">
+    <input type="checkbox" checked class="js-bundle-checkbox">
+    <span class="checkbox-custom"></span>
+  </label>
+
+  <!-- Product Image -->
+  <div class="bundle-item-img">
+    {%- if product.featured_media != blank -%}
+      <img src="{{ product.featured_media | image_url: width: 150 }}" alt="{{ product.title | escape }}">
+    {%- else -%}
+      {{ 'product-' | append: index | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </div>
+
+  <!-- Details -->
+  <div class="bundle-item-details">
+    <h4 class="bundle-item-title"><a href="{{ product.url }}">{{ product.title }}</a></h4>
+    <p class="bundle-item-price">{{ product.price | money }}</p>
+    
+    <!-- Variant Selection Dropdown -->
+    {%- if product.variants.size > 1 -%}
+      <div class="bundle-item-variants">
+        <select class="js-bundle-variant-select">
+          {%- for variant in product.variants -%}
+            <option value="{{ variant.id }}" 
+                    data-price="{{ variant.price }}"
+                    {% if variant.available == false %}disabled{% endif %}>
+              {{ variant.title }} {% if variant.available == false %}(Sold Out){% endif %}
+            </option>
+          {%- endfor -%}
+        </select>
+      </div>
+    {%- else -%}
+      <input type="hidden" class="js-bundle-variant-select-hidden" value="{{ product.selected_or_first_available_variant.id }}" data-price="{{ product.selected_or_first_available_variant.price }}">
+    {%- endif -%}
+  </div>
+
+</div>

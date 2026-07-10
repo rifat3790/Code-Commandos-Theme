@@ -1,0 +1,78 @@
+{{ 'section-main-article.css' | asset_url | stylesheet_tag }}
+
+<article class="main-article-section" 
+         style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;"
+         data-section-id="{{ section.id }}">
+  
+  <!-- Article Header Details -->
+  <div class="article-header section-container-container">
+    <div class="article-meta text-align-center">
+      <span>{{ article.published_at | date: '%B %d, %Y' }}</span>
+      <span class="meta-separator">|</span>
+      <span>By {{ article.author }}</span>
+    </div>
+    
+    <h1 class="article-title text-align-center">{{ article.title | default: 'Timeless Luxury Design Story' }}</h1>
+  </div>
+
+  <!-- Featured Image -->
+  {%- if article.image != blank -%}
+    <div class="article-featured-image section-container-{{ section.settings.container_type }}">
+      <div class="article-image-wrapper">
+        <img src="{{ article.image | image_url: width: 1600 }}" alt="{{ article.title | escape }}">
+      </div>
+    </div>
+  {%- endif -%}
+
+  <!-- Article Rich Content Body -->
+  <div class="article-body-wrapper section-container-container">
+    <div class="article-content rte">
+      {{ article.content | default: '<p>The luxury space has always been defined by detail. In an era where modern minimalism dominates residential architecture, the styling choices we make inside our homes act as anchors of personality and warmth.</p><p>Craftsmanship remains the primary differentiator. When selecting furniture, textiles, or decorative accents, the history of production and the purity of materials provide an unwritten narrative of quality.</p>' }}
+    </div>
+
+    <!-- Back to Blog Navigation link -->
+    <div class="article-navigation text-align-center" style="margin-top: 60px;">
+      <a href="{{ blog.url }}" class="btn-text-link">Back to {{ blog.title | default: 'Atelier Journal' }}</a>
+    </div>
+  </div>
+
+</article>
+
+{% schema %}
+{
+  "name": "Article Details",
+  "settings": [
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Media Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" },
+        { "value": "fullwidth", "label": "Full Width (Edge-to-Edge)" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 80
+    }
+  ]
+}
+{% endschema %}

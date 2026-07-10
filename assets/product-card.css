@@ -1,0 +1,288 @@
+/* Product Card Base Styles */
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: transparent;
+  transition: var(--transition-smooth);
+  border-radius: var(--card-border-radius);
+}
+
+.product-card__media-wrapper {
+  position: relative;
+  background-color: #f7f7f7;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--image-border-radius);
+}
+
+.product-card__media-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-card:hover .product-card__media-wrapper img {
+  transform: scale(1.04);
+}
+
+/* Secondary image hover effect */
+.product-card__hover-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  z-index: 1;
+}
+
+.product-card:hover .product-card__hover-img {
+  opacity: 1;
+}
+
+.product-card:hover .product-card__main-img {
+  opacity: 0;
+}
+
+/* Layout: Minimal */
+.product-card--minimal .product-card__info {
+  padding: 15px 0 0 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.product-card__vendor {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+  margin-bottom: 5px;
+}
+
+.product-card__title {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  margin: 0 0 8px 0;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.product-card__title a:hover {
+  color: var(--color-accent);
+}
+
+.product-card__price-wrapper {
+  font-size: 14px;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.product-card__price--compare {
+  text-decoration: line-through;
+  opacity: 0.5;
+  margin-right: 8px;
+}
+
+/* Layout: Classic Boxed */
+.product-card--classic {
+  border: none;
+  padding: 0;
+  background-color: transparent;
+}
+
+.product-card--classic .product-card__info {
+  padding: 15px 5px 5px 5px;
+}
+
+/* Layout: Luxury Overlay */
+.product-card--luxury-overlay .product-card__overlay-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 30px 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+  color: #ffffff;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: var(--transition-smooth);
+  pointer-events: none;
+}
+
+.product-card--luxury-overlay .product-card__overlay-content h3 a,
+.product-card--luxury-overlay .product-card__overlay-content .product-card__price {
+  color: #ffffff;
+}
+
+.product-card--luxury-overlay:hover .product-card__overlay-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Quick Add Button Hover Reveal */
+.product-card__quick-add-btn-wrapper {
+  position: absolute;
+  bottom: 20px;
+  left: 5%;
+  width: 90%;
+  z-index: 3;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: var(--transition-smooth);
+}
+
+.product-card__quick-add-btn {
+  width: 100%;
+  padding: 13px 20px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 500;
+  background-color: #ffffff;
+  color: var(--color-primary);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-card__quick-add-btn:hover {
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+  border-color: var(--color-primary);
+}
+
+.product-card:hover .product-card__quick-add-btn-wrapper {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Swatch custom layouts inside card info */
+.product-card .swatch-container {
+  justify-content: center;
+}
+
+.product-card--classic .swatch-container {
+  justify-content: flex-start;
+}
+
+/* Style-1: Bespoke Frame Style */
+.product-card--style-1 {
+  border: 1px solid rgba(var(--color-border-rgb), 0.1);
+  padding: 15px;
+  background-color: var(--color-bg);
+  border-radius: 4px;
+}
+.product-card--style-1:hover {
+  border-color: var(--color-accent);
+}
+.product-card--style-1 .product-card__info {
+  text-align: center;
+  padding-top: 15px;
+}
+.product-card--style-1 .product-card__vendor {
+  display: block;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+/* Style-2: Split Slide-up Glass Info Style */
+.product-card--style-2 {
+  overflow: hidden;
+}
+.product-card--style-2 .product-card__info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px;
+  background: rgba(18, 18, 18, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 4;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+}
+.product-card--style-2:hover .product-card__info {
+  opacity: 1;
+  transform: translateY(0);
+}
+.product-card--style-2 .product-card__title a,
+.product-card--style-2 .product-card__price {
+  color: #ffffff;
+}
+
+/* Style-3: Creative Asymmetric Style */
+.product-card--style-3 .product-card__media-wrapper {
+  border-radius: 40px 0 40px 0;
+  transition: border-radius 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.product-card--style-3:hover .product-card__media-wrapper {
+  border-radius: 0 40px 0 40px;
+}
+.product-card--style-3 .product-card__info {
+  padding-top: 15px;
+}
+.product-card--style-3 .product-card__price {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+/* Style-4: Minimalist Floating Shadow Style */
+.product-card--style-4 {
+  background: var(--color-bg);
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.02);
+}
+.product-card--style-4:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+.product-card--style-4 .product-card__info {
+  padding-top: 15px;
+  text-align: center;
+}
+
+/* Style-5: Gold Accent Left Stripe Style */
+.product-card--style-5 .product-card__info {
+  padding: 15px 0 0 15px;
+  border-left: 2px solid var(--color-accent);
+  margin-top: 15px;
+}
+.product-card--style-5 .product-card__title {
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Style-6: Underline Editorial Slide Style */
+.product-card--style-6 .product-card__title a {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 3px;
+}
+.product-card--style-6 .product-card__title a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.product-card--style-6:hover .product-card__title a::after {
+  transform: scaleX(1);
+}
+.product-card--style-6 .product-card__info {
+  text-align: center;
+  padding-top: 15px;
+}
+

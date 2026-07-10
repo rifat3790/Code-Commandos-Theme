@@ -1,0 +1,88 @@
+.collection-list-section {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.collection-list__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns-count, 4), 1fr);
+  gap: var(--grid-gap, 30px);
+}
+
+@media (max-width: 991px) {
+  .collection-list__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .collection-list__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+}
+
+/* Card layout configurations */
+.collection-list__card {
+  text-decoration: none;
+  color: var(--color-text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 15px;
+  group: hover;
+}
+
+.collection-list__image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background-color: #fafafa;
+  transition: border-radius 0.5s ease;
+}
+
+/* Round option */
+.collection-list__card--circle .collection-list__image-wrapper {
+  border-radius: 50%;
+}
+
+.collection-list__card--rect .collection-list__image-wrapper {
+  border-radius: var(--image-border-radius);
+}
+
+.collection-list__image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.collection-list__card:hover img {
+  transform: scale(1.06);
+}
+
+.collection-list__title {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.collection-list__card:hover .collection-list__title {
+  color: var(--color-accent);
+}
+
+.collection-list__count {
+  font-family: var(--font-body);
+  font-size: 11px;
+  opacity: 0.5;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: -8px;
+}

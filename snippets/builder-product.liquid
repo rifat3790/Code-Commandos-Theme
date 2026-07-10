@@ -1,0 +1,9 @@
+<div class="builder-product-block" style="--alignment: {{ block.settings.alignment }};">
+  <div class="builder-product-card">
+    {%- if block.settings.product != blank -%}
+      {% render 'product-card', product: block.settings.product %}
+    {%- else -%}
+      {% render 'product-card', product: blank %}
+    {%- endif -%}
+  </div>
+</div>

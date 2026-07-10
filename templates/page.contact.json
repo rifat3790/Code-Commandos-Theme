@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page-contact",
+      "settings": {
+        "container_type": "default",
+        "color_scheme": "1",
+        "subheading": "Get In Touch",
+        "heading": "Contact Our Concierge",
+        "description": "<p>For inquiries regarding customized ordering, store collections, or assistance, please contact us. Our dedicated advisors will reply promptly.</p>"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

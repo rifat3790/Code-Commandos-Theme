@@ -1,0 +1,244 @@
+{{ 'section-footer.css' | asset_url | stylesheet_tag }}
+
+<footer class="footer color-{{ section.settings.color_scheme | default: 'scheme-2' }}" 
+        style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;"
+        data-section-id="{{ section.id }}">
+  
+  <div class="footer__top section-container-{{ section.settings.container_type }}">
+    <div class="footer__grid">
+      
+      <!-- Loop through Footer blocks -->
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          
+          <!-- Text Block (Brand philosophy) -->
+          {%- when 'text' -%}
+            <div class="footer__block footer__block--text" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}
+                <h3 class="footer__block-title">{{ block.settings.heading }}</h3>
+              {%- endif -%}
+              <div class="footer__block-content">
+                {{ block.settings.subtext }}
+              </div>
+              
+              <!-- Social links integration -->
+              {%- if block.settings.show_socials -%}
+                <div class="footer__socials">
+                  {%- if settings.social_instagram != blank -%}
+                    <a href="{{ settings.social_instagram }}" target="_blank" aria-label="Instagram">Instagram</a>
+                  {%- endif -%}
+                  {%- if settings.social_pinterest != blank -%}
+                    <a href="{{ settings.social_pinterest }}" target="_blank" aria-label="Pinterest">Pinterest</a>
+                  {%- endif -%}
+                  {%- if settings.social_facebook != blank -%}
+                    <a href="{{ settings.social_facebook }}" target="_blank" aria-label="Facebook">Facebook</a>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+
+          <!-- Menu Linklist Block -->
+          {%- when 'link_list' -%}
+            <div class="footer__block footer__block--menu" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}
+                <h3 class="footer__block-title">{{ block.settings.heading }}</h3>
+              {%- endif -%}
+              <ul class="footer__menu-list">
+                {%- for link in linklists[block.settings.menu].links -%}
+                  <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {%- endfor -%}
+              </ul>
+            </div>
+
+          <!-- Newsletter signup form block -->
+          {%- when 'newsletter' -%}
+            <div class="footer__block footer__block--newsletter" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}
+                <h3 class="footer__block-title">{{ block.settings.heading }}</h3>
+              {%- endif -%}
+              <div class="footer__block-content">
+                {{ block.settings.subtext }}
+              </div>
+              
+              {%- form 'customer', class: 'footer__newsletter-form' -%}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                <div class="footer__newsletter-input-group">
+                  <input type="email" name="contact[email]" placeholder="your.email@luxury.com" required>
+                  <button type="submit" class="btn-text-link">Subscribe</button>
+                </div>
+                {%- if form.posted_successfully? -%}
+                  <p class="footer__newsletter-success">Thank you for joining our inner circle.</p>
+                {%- endif -%}
+              {%- endform -%}
+            </div>
+
+        {%- endcase -%}
+      {%- endfor -%}
+
+    </div>
+  </div>
+
+  <!-- Bottom copyrights and payment badges -->
+  <div class="footer__bottom">
+    <div class="footer__bottom-container section-container-{{ section.settings.container_type }}">
+      <div class="footer__copyright">
+        &copy; {{ 'now' | date: '%Y' }}, {{ shop.name | link_to: '/' }}. Created by Antigravity.
+      </div>
+      
+      <!-- Footer Selectors -->
+      <div class="footer__selectors">
+        {%- form 'localization', id: 'FooterLocalizationForm', class: 'localization-form' -%}
+          {%- if section.settings.show_language_footer -%}
+            <div class="footer-dropdown-selector">
+              <select name="locale_code" onchange="this.form.submit()" class="footer-select" aria-label="Language Selector">
+                {%- for language in localization.available_languages -%}
+                  <option value="{{ language.iso_code }}" {% if language.iso_code == localization.language.iso_code %}selected{% endif %}>
+                    {{ language.endonym_name | capitalize }}
+                  </option>
+                {%- endfor -%}
+              </select>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.show_currency_footer -%}
+            <div class="footer-dropdown-selector">
+              <select name="country_code" onchange="this.form.submit()" class="footer-select" aria-label="Currency Selector">
+                {%- for country in localization.available_countries -%}
+                  <option value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>
+                    {{ country.currency.iso_code }} ({{ country.currency.symbol }})
+                  </option>
+                {%- endfor -%}
+              </select>
+            </div>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+
+      <div class="footer__payment-icons">
+        <span class="payment-badge">Visa</span>
+        <span class="payment-badge">MasterCard</span>
+        <span class="payment-badge">Amex</span>
+        <span class="payment-badge">Apple Pay</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer Section",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" },
+        { "value": "fullwidth", "label": "Full Width (Edge-to-Edge)" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_language_footer",
+      "label": "Show Language Selector",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_currency_footer",
+      "label": "Show Currency Selector",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Brand Info",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Block Title",
+          "default": "The Maison"
+        },
+        {
+          "type": "richtext",
+          "id": "subtext",
+          "label": "Subtext Info",
+          "default": "<p>Crafting timeless luxury and exquisite experiences since inception. Dedicated to unparalleled design craftsmanship.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_socials",
+          "label": "Show Social Links",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "link_list",
+      "name": "Menu Links",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Block Title",
+          "default": "Quick Links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu Source",
+          "default": "footer"
+        }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Newsletter Box",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Block Title",
+          "default": "Join Us"
+        },
+        {
+          "type": "richtext",
+          "id": "subtext",
+          "label": "Subtext info",
+          "default": "<p>Subscribe to receive announcements, product drops, and exclusive invitations.</p>"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,98 @@
+<div class="cart-drawer-overlay" id="CartDrawerOverlay"></div>
+
+<div class="cart-drawer" id="CartDrawer" role="dialog" aria-modal="true" aria-label="{{ 'general.cart.title' | t }}">
+  
+  <!-- Drawer Header -->
+  <div class="cart-drawer__header">
+    <h2 class="cart-drawer__title">{{ 'general.cart.title' | t }} (<span class="cart-count-bubble">{{ cart.item_count }}</span>)</h2>
+    <button type="button" class="cart-drawer__close js-close-cart" aria-label="{{ 'general.accessibility.close' | t }}">
+      {% render 'icons', icon: 'close' %}
+    </button>
+  </div>
+
+  <!-- Free Shipping Progress Bar -->
+  <div class="cart-drawer__shipping-threshold">
+    <p class="cart-drawer__shipping-text" id="ShippingProgressText">
+      <!-- Injected by global.js -->
+    </p>
+    <div class="cart-drawer__shipping-bar-bg">
+      <div class="cart-drawer__shipping-bar" id="ShippingProgressBar">
+        <div class="shipping-bar-icon-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 10-3 0 1.5 1.5 0 003 0zM19.5 18.75a1.5 1.5 0 10-3 0 1.5 1.5 0 003 0zM2.25 15h13.5m-13.5 0l2.25-9h6.75l2.25 9m-11.25 0h11.25M15.75 15h4.875a1.125 1.125 0 001.125-1.125V10.5m-6 4.5v-4.5m0 0a3 3 0 00-3-3H9" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer Body Items (Dynamic AJAX render) -->
+  <div class="cart-drawer__body">
+    <div id="CartDrawerItems">
+      <!-- Injected by global.js -->
+    </div>
+    
+    <!-- Dynamic Upsell Recommendation Section inside Drawer -->
+    <div class="cart-drawer__upsell">
+      <h3 class="cart-drawer__upsell-title">{{ 'general.cart.upsell_title' | t }}</h3>
+      <div class="cart-drawer__upsell-list">
+        <!-- Injected dynamically by global.js based on cart items -->
+        <div style="text-align: center; font-size: 12px; opacity: 0.6; padding: 15px 0;">
+          Loading recommended pieces...
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer Footer -->
+  <div class="cart-drawer__footer" id="CartDrawerFooterActions">
+    
+    <!-- Discount Code simulator -->
+    {%- if settings.enable_discount_simulation -%}
+      <div class="cart-drawer__discount">
+        <div class="cart-drawer__discount-input-wrapper">
+          {% render 'icons', icon: 'discount' %}
+          <input type="text" id="CartDrawerDiscountInput" placeholder="{{ 'general.cart.discount_placeholder' | t }}">
+          <button type="button" id="CartDrawerDiscountBtn" class="btn-text-link">{{ 'general.cart.discount_apply' | t }}</button>
+        </div>
+        <p class="cart-drawer__discount-msg" id="CartDrawerDiscountMessage"></p>
+      </div>
+    {%- endif -%}
+
+    <!-- Subtotal -->
+    <div class="cart-drawer__subtotal">
+      <span class="cart-drawer__subtotal-label">{{ 'general.cart.subtotal' | t }}</span>
+      <span class="cart-drawer__subtotal-price" id="CartDrawerSubtotalPrice">{{ cart.total_price | money }}</span>
+    </div>
+
+    <!-- Checkout Button Group -->
+    <form action="/cart" method="post" class="cart-drawer__footer-buttons">
+      <button type="submit" name="checkout" class="btn-primary cart-drawer__checkout-btn">
+        {{ 'general.cart.checkout' | t }}
+      </button>
+      <a href="/cart" class="btn-secondary cart-drawer__view-cart-btn">
+        View Shopping Bag
+      </a>
+    </form>
+  </div>
+
+  <script id="CartDrawerFallbackProducts" type="application/json">
+    [
+      {%- for product in collections.all.products limit: 6 -%}
+        {
+          "id": {{ product.id }},
+          "title": {{ product.title | json }},
+          "url": {{ product.url | json }},
+          "price": {{ product.price }},
+          "featured_image": {{ product.featured_image | image_url: width: 300 | json }},
+          "variants": [
+            {
+              "id": {{ product.variants.first.id }},
+              "price": "{{ product.variants.first.price | money_without_currency }}"
+            }
+          ]
+        }{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ]
+  </script>
+</div>

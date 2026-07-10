@@ -1,0 +1,208 @@
+{{ 'section-announcement-bar.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign show_bar = false
+  if section.settings.enable_bar
+    assign show_bar = true
+  endif
+-%}
+
+{%- if show_bar -%}
+  <div class="announcement-bar-section bar-mode--{{ section.settings.bar_mode }}" 
+       style="background-color: {{ section.settings.bar_bg }}; color: {{ section.settings.bar_text_color }};"
+       data-section-id="{{ section.id }}">
+    
+    <div class="section-container-{{ section.settings.container_type }}">
+      <div class="announcement-bar__inner">
+
+        <!-- Mode 1: Static Plain Text -->
+        {%- if section.settings.bar_mode == 'static' -%}
+          <p class="announcement-bar__message">{{ section.settings.static_text }}</p>
+        
+        <!-- Mode 2: Scrolling Promotion (Marquee ticker) -->
+        {%- elsif section.settings.bar_mode == 'scrolling' -%}
+          <div class="announcement-bar__marquee">
+            <div class="marquee__inner" style="animation-duration: {{ section.settings.marquee_speed }}s;">
+              {%- for i in (1..4) -%}
+                {%- for block in section.blocks -%}
+                  <span class="marquee__item" {{ block.shopify_attributes }}>
+                    {{ block.settings.text }}
+                    {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}" class="marquee__link">Shop Now</a>{%- endif -%}
+                  </span>
+                {%- endfor -%}
+              {%- endfor -%}
+            </div>
+          </div>
+
+        <!-- Mode 3: Countdown Timer Promotion -->
+        {%- elsif section.settings.bar_mode == 'countdown' -%}
+          <div class="announcement-bar__countdown-wrapper">
+            <span class="countdown-label">{{ section.settings.countdown_label }}</span>
+            <div class="announcement-bar__timer" id="AnnouncementTimer" data-endtime="{{ section.settings.countdown_date }}">
+              <div class="timer-block"><span class="timer-num" id="TimerDays">00</span><span class="timer-unit">D</span></div>
+              <div class="timer-block"><span class="timer-num" id="TimerHours">00</span><span class="timer-unit">H</span></div>
+              <div class="timer-block"><span class="timer-num" id="TimerMinutes">00</span><span class="timer-unit">M</span></div>
+              <div class="timer-block"><span class="timer-num" id="TimerSeconds">00</span><span class="timer-unit">S</span></div>
+            </div>
+          </div>
+        {%- endif -%}
+
+      </div>
+    </div>
+  </div>
+
+  {%- if section.settings.bar_mode == 'countdown' -%}
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const timerContainer = document.getElementById('AnnouncementTimer');
+        if (!timerContainer) return;
+        
+        const endTimeStr = timerContainer.getAttribute('data-endtime') || '2026-12-31T23:59:59';
+        const endTime = new Date(endTimeStr).getTime();
+
+        const updateTimer = () => {
+          const now = new Date().getTime();
+          const distance = endTime - now;
+
+          if (distance < 0) {
+            timerContainer.innerHTML = "<span class='timer-expired'>Promotion Expired</span>";
+            clearInterval(timerInterval);
+            return;
+          }
+
+          const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+          const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+          const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+          const daysEl = document.getElementById('TimerDays');
+          const hoursEl = document.getElementById('TimerHours');
+          const minutesEl = document.getElementById('TimerMinutes');
+          const secondsEl = document.getElementById('TimerSeconds');
+
+          if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+          if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+          if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+          if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+        };
+
+        const timerInterval = setInterval(updateTimer, 1000);
+        updateTimer();
+      });
+    </script>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement Bar Suite",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_bar",
+      "label": "Enable Announcement Bar",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" },
+        { "value": "fullwidth", "label": "Full Width (Edge-to-Edge)" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "bar_mode",
+      "label": "Promotion Mode Style",
+      "options": [
+        { "value": "static", "label": "Static Text Message" },
+        { "value": "scrolling", "label": "Scrolling Promotion Ticker" },
+        { "value": "countdown", "label": "Countdown Timer Promo" }
+      ],
+      "default": "static"
+    },
+    {
+      "type": "color",
+      "id": "bar_bg",
+      "label": "Bar Background",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "bar_text_color",
+      "label": "Bar Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Static Mode Settings"
+    },
+    {
+      "type": "text",
+      "id": "static_text",
+      "label": "Static Announcement Message",
+      "default": "Complimentary worldwide shipping on orders over $150. Use code LUXURY20"
+    },
+    {
+      "type": "header",
+      "content": "Scrolling Mode Settings"
+    },
+    {
+      "type": "range",
+      "id": "marquee_speed",
+      "min": 10,
+      "max": 40,
+      "step": 2,
+      "unit": "s",
+      "label": "Ticker Speed (Seconds to Loop)",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Countdown Mode Settings"
+    },
+    {
+      "type": "text",
+      "id": "countdown_label",
+      "label": "Timer Label Text",
+      "default": "Limited time offer ends in:"
+    },
+    {
+      "type": "text",
+      "id": "countdown_date",
+      "label": "Target End Date",
+      "info": "Format: YYYY-MM-DDTHH:MM:SS (e.g. 2026-12-31T23:59:59)",
+      "default": "2026-12-31T23:59:59"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "promo_text",
+      "name": "Ticker Promotion Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Promotion Text",
+          "default": "15% OFF ALL ATHLEISURE PIECES"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Optional Link"
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "promo_text", "settings": { "text": "COMPLIMENTARY WORLDWIDE DELIVERY" } },
+      { "type": "promo_text", "settings": { "text": "15% OFF AT CHECKOUT CODE: LUXURY20" } }
+    ]
+  }
+}
+{% endschema %}

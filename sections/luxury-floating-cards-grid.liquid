@@ -1,0 +1,170 @@
+{{ 'section-luxury-floating-cards-grid.css' | asset_url | stylesheet_tag }}
+
+<section class="floating-cards-section color-{{ section.settings.color_scheme | default: 'scheme-1' }}" 
+         style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  
+  <div class="section-container-{{ section.settings.container_type }}">
+    
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      <div class="featured-collection__header text-align-center animate-on-scroll" style="margin-bottom: 50px;">
+        {%- if section.settings.subheading != blank -%}
+          <span class="featured-collection__subheading" style="display: block;">{{ section.settings.subheading }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="featured-collection__heading" style="margin: 10px 0 0 0;">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="floating-cards__grid animate-on-scroll">
+      {%- for block in section.blocks -%}
+        
+        <div class="floating-cards__item block-item-{{ block.id }}" {{ block.shopify_attributes }}>
+          
+          <!-- Image Wrapper -->
+          <div class="floating-cards__image-wrapper">
+            {%- if block.settings.image != blank -%}
+              <img src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+            {%- else -%}
+              {{ 'lifestyle-' | append: forloop.index | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+
+          <!-- Color gradient overlay -->
+          <div class="floating-cards__overlay"></div>
+
+          <!-- Glassmorphic floating card content -->
+          <div class="floating-cards__card">
+            {%- if block.settings.subheading != blank -%}
+              <span class="floating-cards__subtitle">{{ block.settings.subheading }}</span>
+            {%- endif -%}
+            {%- if block.settings.title != blank -%}
+              <h3 class="floating-cards__title">{{ block.settings.title }}</h3>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <p class="floating-cards__text">{{ block.settings.text }}</p>
+            {%- endif -%}
+            {%- if block.settings.btn_label != blank -%}
+              <a href="{{ block.settings.url | default: '#' }}" class="floating-cards__link">
+                {{ block.settings.btn_label }}
+              </a>
+            {%- endif -%}
+          </div>
+
+        </div>
+
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Luxury Floating Cards",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" },
+        { "value": "fullwidth", "label": "Full Width (Edge-to-Edge)" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Collection Showcases"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Artisanal Banners"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Floating Card Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card Background Image"
+        },
+        {
+          "type": "text",
+          "id": "subheading",
+          "label": "Cursive Subheading",
+          "default": "Paris atelier"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card Title",
+          "default": "Bespoke Suiting"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Hover Description Text",
+          "default": "Crafted with double breasted premium buttons and custom silken lining, tailored precisely to your silhouette."
+        },
+        {
+          "type": "text",
+          "id": "btn_label",
+          "label": "Button Label",
+          "default": "Discover Piece"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Card Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Floating Cards",
+      "blocks": [
+        { "type": "card", "settings": { "title": "Bespoke Suiting" } },
+        { "type": "card", "settings": { "title": "Silk Neckwear", "subheading": "Milan atelier" } },
+        { "type": "card", "settings": { "title": "Leather Luggage", "subheading": "London atelier" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

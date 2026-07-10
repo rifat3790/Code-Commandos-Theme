@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Herr+Von+Muellerhoff&display=swap');
+
+.luxury-artisans-section {
+  width: 100%;
+}
+
+.artisans__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-top: 50px;
+}
+
+@media (max-width: 991px) {
+  .artisans__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+}
+
+@media (max-width: 749px) {
+  .artisans__grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+.artisan-card {
+  position: relative;
+  background-color: var(--color-bg);
+  border: 1px solid rgba(var(--color-border-rgb), 0.1);
+  border-radius: var(--card-border-radius);
+  overflow: hidden;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.6s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.artisan-card:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-8px);
+}
+
+.artisan-card__media {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  background: #121212;
+}
+
+.artisan-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+}
+
+.artisan-card__img--hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+}
+
+.artisan-card:hover .artisan-card__img--default {
+  opacity: 0.15;
+  transform: scale(1.05);
+}
+
+.artisan-card:hover .artisan-card__img--hover {
+  opacity: 0.85;
+  transform: scale(1.05);
+}
+
+.artisan-card__content {
+  padding: 30px;
+  text-align: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.artisan-card__role {
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  font-weight: 400;
+}
+
+.artisan-card__name {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 300;
+  margin: 5px 0 0 0;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.artisan-card__signature {
+  font-family: 'Herr Von Muellerhoff', cursive;
+  font-size: 40px;
+  color: var(--color-accent);
+  line-height: 1;
+  margin-top: 15px;
+  opacity: 0.4;
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scale(0.95);
+}
+
+.artisan-card:hover .artisan-card__signature {
+  opacity: 0.95;
+  transform: scale(1.05) rotate(-3deg);
+}

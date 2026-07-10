@@ -1,0 +1,79 @@
+/* Mobile Sticky bottom navigation bar */
+.mobile-sticky-bar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-sticky-bar {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background-color: var(--color-bg);
+    border-top: 1px solid var(--color-border);
+    box-shadow: 0 -5px 25px rgba(0,0,0,0.03);
+    z-index: 1000;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 10px;
+    box-sizing: border-box;
+  }
+
+  /* Padding at bottom of body so the sticky bar doesn't cover footer content */
+  body {
+    padding-bottom: 60px;
+  }
+}
+
+.sticky-bar__link {
+  text-decoration: none;
+  color: var(--color-text);
+  opacity: 0.6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-body);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  position: relative;
+  transition: all 0.3s ease;
+  flex-grow: 1;
+}
+
+.sticky-bar__link:hover,
+.sticky-bar__link.active {
+  opacity: 1;
+  color: var(--color-accent);
+}
+
+.sticky-bar__link svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease;
+}
+
+.sticky-bar__link:hover svg {
+  transform: translateY(-2px);
+}
+
+.sticky-bar__badge {
+  position: absolute;
+  top: -4px;
+  right: 25%;
+  background-color: var(--color-accent);
+  color: #ffffff;
+  font-size: 8px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}

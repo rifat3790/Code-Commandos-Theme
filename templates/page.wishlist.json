@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-wishlist",
+      "settings": {
+        "container_type": "default",
+        "color_scheme": "1",
+        "subheading": "Curated Favorites",
+        "heading": "Your Personal Wishlist"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

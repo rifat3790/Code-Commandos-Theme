@@ -1,0 +1,75 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "description"
+      ],
+      "settings": {
+        "container_type": "default",
+        "color_scheme": "1",
+        "show_vendor": true,
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "related_products": {
+      "type": "related-products",
+      "settings": {
+        "container_type": "default",
+        "subheading": "Complete the look",
+        "heading": "You May Also Like",
+        "limit": 4,
+        "card_layout_override": "global",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "recently_viewed": {
+      "type": "recently-viewed",
+      "settings": {
+        "container_type": "default",
+        "subheading": "Your History",
+        "heading": "Recently Viewed Pieces",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related_products",
+    "recently_viewed"
+  ]
+}

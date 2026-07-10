@@ -1,0 +1,7 @@
+{%- if block.settings.text != blank -%}
+  <div class="builder-heading-block" style="--text-alignment: {{ block.settings.alignment }};">
+    <{{ block.settings.tag_size }} class="builder-heading-block__title">
+      {{ block.settings.text | escape }}
+    </{{ block.settings.tag_size }}>
+  </div>
+{%- endif -%}

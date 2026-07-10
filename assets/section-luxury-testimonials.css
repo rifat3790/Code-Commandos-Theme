@@ -1,0 +1,257 @@
+.luxury-testimonials-section {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  overflow: hidden;
+}
+
+.luxury-testimonials__slider {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  min-height: 250px;
+}
+
+.luxury-testimonials__slide {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  animation: testimonialFade 0.6s ease forwards;
+}
+
+.luxury-testimonials__slide.active {
+  display: flex;
+}
+
+.luxury-testimonials__stars {
+  display: flex;
+  gap: 5px;
+  color: var(--color-accent);
+}
+
+.luxury-testimonials__stars svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.luxury-testimonials__quote {
+  font-size: var(--font-size-h3);
+  line-height: 1.6;
+  letter-spacing: 0.05em;
+  margin: 0;
+  color: var(--color-text);
+  opacity: 0.95;
+}
+
+@media (max-width: 768px) {
+  .luxury-testimonials__quote {
+    font-size: calc(var(--font-size-h3) * 0.85);
+  }
+}
+
+.luxury-testimonials__author {
+  font-size: var(--font-size-body);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 500;
+}
+
+.luxury-testimonials__author-title {
+  font-style: italic;
+  font-size: var(--font-size-button);
+  opacity: 0.6;
+  text-transform: none;
+}
+
+/* Nav Controls */
+.luxury-testimonials__nav {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.luxury-testimonials__nav-btn {
+  background: none;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.luxury-testimonials__nav-btn:hover {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-bg);
+}
+
+@keyframes testimonialFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Split Layout styles */
+.luxury-testimonials__slider--split {
+  max-width: 1100px;
+  min-height: auto;
+}
+
+.luxury-testimonials__split-wrap {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 50px;
+  text-align: left;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .luxury-testimonials__split-wrap {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    text-align: center;
+  }
+}
+
+.luxury-testimonials__split-image {
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  border-radius: var(--image-border-radius);
+  background-color: #fafafa;
+}
+
+.luxury-testimonials__split-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.luxury-testimonials__split-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.luxury-testimonials__split-content .luxury-testimonials__stars {
+  justify-content: flex-start;
+}
+
+@media (max-width: 768px) {
+  .luxury-testimonials__split-content .luxury-testimonials__stars {
+    justify-content: center;
+  }
+}
+
+/* Editorial Layout styles */
+.luxury-testimonials__slider--editorial {
+  max-width: 100%;
+  min-height: auto;
+  border-radius: var(--image-border-radius);
+  overflow: hidden;
+}
+
+.luxury-testimonials__editorial-wrap {
+  position: relative;
+  width: 100%;
+  min-height: 480px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  box-sizing: border-box;
+}
+
+.luxury-testimonials__editorial-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 1;
+}
+
+.luxury-testimonials__editorial-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.luxury-testimonials__editorial-content .luxury-testimonials__stars {
+  color: var(--color-accent);
+}
+
+/* 
+   Maison Testimonial Masonry Grid Layout 
+*/
+.luxury-testimonials__slider--masonry {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (max-width: 991px) {
+  .luxury-testimonials__slider--masonry {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 749px) {
+  .luxury-testimonials__slider--masonry {
+    grid-template-columns: 1fr;
+  }
+}
+
+.luxury-testimonials__slider--masonry .luxury-testimonials__slide {
+  display: flex !important;
+  background: rgba(var(--color-border-rgb), 0.03);
+  border: 1px solid rgba(var(--color-border-rgb), 0.1);
+  padding: 30px;
+  border-radius: var(--card-border-radius);
+  text-align: left;
+  align-items: flex-start;
+  gap: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.01);
+}
+
+/* 
+   Maison Testimonial Minimal Card Slider Layout 
+*/
+.luxury-testimonials__slider--minimal-card {
+  max-width: 900px;
+  padding: 40px;
+  background: rgba(var(--color-border-rgb), 0.02);
+  border: 1px solid rgba(var(--color-border-rgb), 0.1);
+  border-radius: var(--card-border-radius);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.03);
+}
+
+.luxury-testimonials__slider--minimal-card .luxury-testimonials__slide {
+  gap: 25px;
+}
+
+.luxury-testimonials__slider--minimal-card .luxury-testimonials__quote {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 300;
+  max-width: 700px;
+}
+

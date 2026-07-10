@@ -1,0 +1,161 @@
+{{ 'section-main-collection.css' | asset_url | stylesheet_tag }}
+
+<section class="main-collection-section" 
+         style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;"
+         data-section-id="{{ section.id }}">
+  
+  <div class="section-container-{{ section.settings.container_type }}">
+    
+    <!-- Title Page Header -->
+    <div class="collection-header animate-on-scroll">
+      <h1 class="collection-title">{{ collection.title | default: 'Shop Collection' }}</h1>
+      {%- if collection.description != blank -%}
+        <div class="collection-description">
+          {{ collection.description }}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Toolbar: Item counts and Sorting drop-down -->
+    <div class="collection-toolbar animate-on-scroll">
+      <div class="collection-toolbar__count">
+        Showing {{ collection.products_count | default: 8 }} products
+      </div>
+      
+      <div class="collection-toolbar__sort">
+        <label for="SortBy">Sort by:</label>
+        <select id="SortBy" class="sort-by-select">
+          <option value="manual">Featured</option>
+          <option value="best-selling">Best selling</option>
+          <option value="price-ascending">Price, low to high</option>
+          <option value="price-descending">Price, high to low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product list grid -->
+    {%- paginate collection.products by section.settings.products_per_page -%}
+      <div class="collection-products-wrapper">
+        <div class="luxury-grid collection-grid animate-on-scroll">
+          
+          {%- if collection.products.size > 0 -%}
+            {%- for prod in collection.products -%}
+              {% render 'product-card', product: prod, card_layout: section.settings.card_layout_override %}
+            {%- endfor -%}
+          {%- else -%}
+            <!-- Placeholder products when collection has none -->
+            {%- for i in (1..8) -%}
+              {% render 'product-card', product: blank, card_layout: section.settings.card_layout_override %}
+            {%- endfor -%}
+          {%- endif -%}
+
+        </div>
+        
+        <!-- Pagination -->
+        {%- if paginate.pages > 1 -%}
+          <div class="pagination-container animate-on-scroll">
+            <nav class="pagination" role="navigation">
+              <ul class="pagination-list">
+                
+                {%- if paginate.previous -%}
+                  <li>
+                    <a href="{{ paginate.previous.url }}" class="pagination-link">
+                      {% render 'icons', icon: 'chevron-left' %}
+                    </a>
+                  </li>
+                {%- endif -%}
+
+                {%- for part in paginate.parts -%}
+                  <li>
+                    {%- if part.is_link -%}
+                      <a href="{{ part.url }}" class="pagination-link">{{ part.title }}</a>
+                    {%- else -%}
+                      <span class="pagination-link {% if part.title == paginate.current_page %}active{% endif %}">{{ part.title }}</span>
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+
+                {%- if paginate.next -%}
+                  <li>
+                    <a href="{{ paginate.next.url }}" class="pagination-link">
+                      {% render 'icons', icon: 'chevron-right' %}
+                    </a>
+                  </li>
+                {%- endif -%}
+
+              </ul>
+            </nav>
+          </div>
+        {%- endif -%}
+
+      </div>
+    {%- endpaginate -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Catalog",
+  "settings": [
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" },
+        { "value": "fullwidth", "label": "Full Width (Edge-to-Edge)" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 24,
+      "step": 4,
+      "label": "Products per Page",
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "card_layout_override",
+      "label": "Product Card Layout Style",
+      "options": [
+        { "value": "global", "label": "Use Theme Settings Default" },
+        { "value": "minimal", "label": "Minimal Clean (Center Text)" },
+        { "value": "classic", "label": "Classic Boxed" },
+        { "value": "luxury-overlay", "label": "Luxury Text Overlay on Hover" },
+        { "value": "style-1", "label": "Maison Frame Border Style" },
+        { "value": "style-2", "label": "Maison Slide-up Glass Banner" },
+        { "value": "style-3", "label": "Maison Creative Asymmetric Shape" },
+        { "value": "style-4", "label": "Maison Floating Shadow Card" },
+        { "value": "style-5", "label": "Maison Vertical Stripe Accent" },
+        { "value": "style-6", "label": "Maison Underlined Editorial Text" }
+      ],
+      "default": "global"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    }
+  ]
+}
+{% endschema %}

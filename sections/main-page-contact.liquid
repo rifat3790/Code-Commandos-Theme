@@ -1,0 +1,190 @@
+{{ 'section-main-page-contact.css' | asset_url | stylesheet_tag }}
+
+<section class="contact-section color-scheme--{{ section.settings.color_scheme | default: '1' }}" 
+         style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  
+  <div class="section-container-{{ section.settings.container_type }}">
+    
+    <div class="contact-grid animate-on-scroll">
+      
+      <!-- Left side: Contact Info -->
+      <div class="contact-info">
+        {%- if section.settings.subheading != blank -%}
+          <span class="contact-info__subheading">{{ section.settings.subheading }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="contact-info__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.description != blank -%}
+          <div class="contact-info__text rte">{{ section.settings.description }}</div>
+        {%- endif -%}
+
+        <div class="contact-details-list">
+          {%- if section.settings.address != blank -%}
+            <div class="contact-detail-item">
+              <span class="detail-label">The Atelier</span>
+              <span class="detail-value">{{ section.settings.address }}</span>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.phone != blank -%}
+            <div class="contact-detail-item">
+              <span class="detail-label">Concierge Phone</span>
+              <a href="tel:{{ section.settings.phone }}" class="detail-value">{{ section.settings.phone }}</a>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.email != blank -%}
+            <div class="contact-detail-item">
+              <span class="detail-label">Client Relations</span>
+              <a href="mailto:{{ section.settings.email }}" class="detail-value">{{ section.settings.email }}</a>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.hours != blank -%}
+            <div class="contact-detail-item">
+              <span class="detail-label">Opening Hours</span>
+              <span class="detail-value">{{ section.settings.hours }}</span>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- Right side: Contact Form -->
+      <div class="contact-form-wrapper" style="border-radius: var(--image-border-radius); overflow: hidden;">
+        {%- form 'contact', id: 'ContactForm', class: 'contact-form' -%}
+          {%- if form.posted_successfully? -%}
+            <div class="form-status form-status-success" tabindex="-1" autofocus>
+              Thank you. Your message has been sent to our concierge. We will reply shortly.
+            </div>
+          {%- elsif form.errors -%}
+            <div class="form-status form-status-error">
+              Please check your inputs and try again.
+            </div>
+          {%- endif -%}
+
+          <div class="form-fields-grid">
+            <div class="form-field">
+              <label for="ContactForm-name">Your Name</label>
+              <input type="text" id="ContactForm-name" name="contact[name]" 
+                     value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}" 
+                     placeholder="e.g. Jean Dupont" required>
+            </div>
+
+            <div class="form-field">
+              <label for="ContactForm-email">Email Address</label>
+              <input type="email" id="ContactForm-email" name="contact[email]" 
+                     value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}" 
+                     placeholder="e.g. jean.dupont@luxury.com" required>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="ContactForm-phone">Phone Number (Optional)</label>
+            <input type="tel" id="ContactForm-phone" name="contact[phone]" 
+                   value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}" 
+                   placeholder="+1 (555) 000-0000">
+          </div>
+
+          <div class="form-field">
+            <label for="ContactForm-body">Your Inquiry</label>
+            <textarea id="ContactForm-body" name="contact[body]" rows="5" 
+                      placeholder="How may we assist you today?..." required>{{ form.body }}</textarea>
+          </div>
+
+          <button type="submit" class="btn-primary contact-form-submit-btn">Send Inquiry</button>
+        {%- endform -%}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact Page Details",
+  "settings": [
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" },
+        { "value": "fullwidth", "label": "Full Width (Edge-to-Edge)" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Section Color Scheme",
+      "options": [
+        { "value": "1", "label": "Scheme 1 (Light)" },
+        { "value": "2", "label": "Scheme 2 (Dark)" },
+        { "value": "3", "label": "Scheme 3 (Luxury Gold)" }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Get In Touch"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Contact Our Concierge"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>For inquiries regarding customized ordering, store collections, or assistance, please contact us.</p>"
+    },
+    {
+      "type": "text",
+      "id": "address",
+      "label": "Address Info",
+      "default": "12 Rue de la Paix, 75002 Paris, France"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone Number",
+      "default": "+33 1 40 20 50 50"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email Address",
+      "default": "concierge@luxury-atelier.com"
+    },
+    {
+      "type": "text",
+      "id": "hours",
+      "label": "Opening Hours",
+      "default": "Mon - Sat: 10:00am - 7:00pm | Sun: Closed"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 80
+    }
+  ]
+}
+{% endschema %}

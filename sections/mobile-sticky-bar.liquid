@@ -1,0 +1,54 @@
+{{ 'section-mobile-sticky-bar.css' | asset_url | stylesheet_tag }}
+
+{%- if section.settings.enable_sticky_bar -%}
+  <nav class="mobile-sticky-bar color-{{ section.settings.color_scheme | default: 'scheme-1' }}" aria-label="Mobile Navigation">
+    
+    <!-- Home Link -->
+    <a href="/" class="sticky-bar__link">
+      {% render 'icons', icon: 'home' %}
+      <span>{{ 'general.breadcrumbs.home' | default: 'Home' }}</span>
+    </a>
+
+    <!-- Shop/Search Link (triggers Search Drawer) -->
+    <a href="#" class="sticky-bar__link js-open-search">
+      {% render 'icons', icon: 'search' %}
+      <span>Search</span>
+    </a>
+
+    <!-- Wishlist Link -->
+    {%- assign wishlist_url = pages[settings.wishlist_page].url | default: '/pages/wishlist' -%}
+    <a href="{{ wishlist_url }}" class="sticky-bar__link">
+      {% render 'icons', icon: 'heart' %}
+      <span>Wishlist</span>
+      <span class="sticky-bar__badge js-wishlist-count-badge" style="display: none;">0</span>
+    </a>
+
+    <!-- Cart Drawer Trigger Link -->
+    <a href="/cart" class="sticky-bar__link js-open-cart">
+      {% render 'icons', icon: 'cart' %}
+      <span>Bag</span>
+      <span class="sticky-bar__badge js-cart-count-badge">{{ cart.item_count }}</span>
+    </a>
+
+  </nav>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Mobile Sticky Bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_bar",
+      "label": "Enable Mobile Sticky Navigation Bar",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

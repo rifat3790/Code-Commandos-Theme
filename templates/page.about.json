@@ -1,0 +1,181 @@
+{
+  "sections": {
+    "about_hero": {
+      "type": "hero-banner",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "subheading": "Since 1920",
+            "heading": "The Story of Maison",
+            "text_alignment": "center",
+            "button_label": "Discover Heritage"
+          }
+        }
+      },
+      "block_order": [
+        "slide_1"
+      ],
+      "settings": {
+        "container_type": "default",
+        "overlay": true,
+        "enable_parallax": true
+      }
+    },
+    "about_chronicle": {
+      "type": "luxury-story-timeline",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "EST. 1920",
+            "slide_subheading": "The Beginning",
+            "slide_heading": "Our Roots in Paris",
+            "text": "Maison was founded in Paris as a bespoke leather workshop. Our focus has always been on premium, handmade craftsmanship."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "1960",
+            "slide_subheading": "Atelier Expansion",
+            "slide_heading": "Crafting Worldwide",
+            "text": "We opened our ateliers in Florence and London, merging traditional Parisian elegance with Italian tailoring methods."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "TODAY",
+            "slide_subheading": "Modern Heritage",
+            "slide_heading": "Digital Showroom",
+            "text": "Today, we offer our bespoke curations online, catering to luxury collectors worldwide with bespoke customer support."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "container_type": "default",
+        "subheading": "Chronicles",
+        "heading": "Atelier Timeline",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "about_marquee": {
+      "type": "luxury-marquee",
+      "blocks": {
+        "t_1": {
+          "type": "text",
+          "settings": {
+            "text": "Artisanal Heritage",
+            "show_star": true
+          }
+        },
+        "t_2": {
+          "type": "text",
+          "settings": {
+            "text": "Bespoke Fitting",
+            "show_star": true
+          }
+        },
+        "t_3": {
+          "type": "text",
+          "settings": {
+            "text": "Luxury Materials Only",
+            "show_star": true
+          }
+        }
+      },
+      "block_order": [
+        "t_1",
+        "t_2",
+        "t_3"
+      ],
+      "settings": {
+        "direction": "right",
+        "speed": 24,
+        "pause_on_hover": true,
+        "gap": 60,
+        "font_size": 16,
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "about_split": {
+      "type": "luxury-split-slideshow",
+      "blocks": {
+        "image_1": {
+          "type": "image"
+        }
+      },
+      "block_order": [
+        "image_1"
+      ],
+      "settings": {
+        "container_type": "default",
+        "subheading": "Our atelier values",
+        "heading": "Time Honored Precision",
+        "text": "We believe that luxury cannot be rushed. Each creation undergoes weeks of hand finishing by master artisans who have spent decades perfecting their craft.",
+        "btn_label": "Discover Craftsmanship",
+        "alignment": "left",
+        "slideshow_interval": 5,
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "about_artisans": {
+      "type": "luxury-artisans-team",
+      "blocks": {
+        "art_1": {
+          "type": "artisan",
+          "settings": {
+            "name": "Alessandro Rossi",
+            "role": "Master Silk Tailor",
+            "signature": "Alessandro"
+          }
+        },
+        "art_2": {
+          "type": "artisan",
+          "settings": {
+            "name": "Clarisse Laurent",
+            "role": "Creative Director",
+            "signature": "Clarisse"
+          }
+        },
+        "art_3": {
+          "type": "artisan",
+          "settings": {
+            "name": "Marcus Sterling",
+            "role": "Ancestral Leather Carver",
+            "signature": "Marcus"
+          }
+        }
+      },
+      "block_order": [
+        "art_1",
+        "art_2",
+        "art_3"
+      ],
+      "settings": {
+        "subheading": "The Creators",
+        "heading": "Maison Design Ateliers",
+        "description": "Meet the master designers and tailors whose ancestral precision gives shape to every luxury catalog curation.",
+        "container_type": "default",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    }
+  },
+  "order": [
+    "about_hero",
+    "about_chronicle",
+    "about_marquee",
+    "about_split",
+    "about_artisans"
+  ]
+}

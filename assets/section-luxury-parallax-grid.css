@@ -1,0 +1,115 @@
+.parallax-grid-section {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.parallax-grid__container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--grid-gap, 30px);
+}
+
+@media (max-width: 991px) {
+  .parallax-grid__container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .parallax-grid__container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* Card Style */
+.parallax-grid__item {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--image-border-radius);
+  aspect-ratio: 4/5;
+  background-color: #fafafa;
+}
+
+.parallax-grid__image-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.parallax-grid__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.parallax-grid__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition: background-color 0.5s ease;
+}
+
+/* Hover effects */
+.parallax-grid__item:hover .parallax-grid__image-wrapper {
+  transform: scale(1.08);
+}
+
+/* Content block overlay */
+.parallax-grid__content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 30px;
+  box-sizing: border-box;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transform: translateY(15px);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.parallax-grid__item:hover .parallax-grid__content {
+  transform: translateY(0);
+}
+
+.parallax-grid__subtitle {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--color-accent);
+}
+
+.parallax-grid__title {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0;
+  color: #ffffff;
+}
+
+.parallax-grid__btn {
+  font-family: var(--font-body);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  text-decoration: underline;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  align-self: flex-start;
+}
+
+.parallax-grid__item:hover .parallax-grid__btn {
+  opacity: 1;
+}

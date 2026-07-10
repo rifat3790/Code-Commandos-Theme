@@ -1,0 +1,205 @@
+/* Luxury Sticky Showcase Stylesheet */
+.luxury-sticky-showcase {
+  width: 100%;
+  overflow: hidden;
+}
+
+.sticky-showcase__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 100px;
+  align-items: start;
+}
+
+@media (max-width: 991px) {
+  .sticky-showcase__grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+}
+
+.sticky-showcase__left {
+  position: sticky;
+  top: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+@media (max-width: 991px) {
+  .sticky-showcase__left {
+    position: relative;
+    top: 0;
+  }
+}
+
+.sticky-showcase__text {
+  font-size: var(--font-size-body);
+  line-height: 1.8;
+  opacity: 0.75;
+  margin: 0;
+}
+
+/* Timeline Indicator Column */
+.sticky-showcase__timeline {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  position: relative;
+  padding-left: 20px;
+  border-left: 1px solid rgba(var(--color-border-rgb), 0.1);
+}
+
+.sticky-showcase__timeline-node {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  opacity: 0.25;
+  transform: translateX(0);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), color 0.6s;
+  cursor: pointer;
+}
+
+.sticky-showcase__timeline-node.is-active {
+  opacity: 1;
+  transform: translateX(8px);
+  color: var(--color-accent);
+}
+
+.timeline-node__number {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 300;
+}
+
+.timeline-node__label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+}
+
+/* Right items tab container */
+.sticky-showcase__right {
+  position: relative;
+  width: 100%;
+}
+
+.sticky-showcase__item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--color-bg);
+  border: 1px solid rgba(var(--color-border-rgb), 0.1);
+  border-radius: var(--card-border-radius);
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.02);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px) scale(0.98);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
+              visibility 0.8s,
+              border-color 0.6s ease,
+              box-shadow 0.6s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sticky-showcase__item.is-active {
+  position: relative;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.sticky-showcase__item-media-wrapper {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+.sticky-showcase__item-media {
+  position: relative;
+  aspect-ratio: 16/11;
+  overflow: hidden;
+  opacity: 0.95;
+  transition: opacity 0.6s ease;
+}
+
+.sticky-showcase__item-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sticky-showcase__item:hover {
+  border-color: var(--color-accent);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.05);
+}
+
+.sticky-showcase__item:hover .sticky-showcase__item-img {
+  transform: scale(1.06);
+}
+
+.sticky-showcase__item:hover .sticky-showcase__item-media {
+  opacity: 1;
+}
+
+.sticky-showcase__item-content {
+  padding: 40px;
+  position: relative;
+}
+
+@media (max-width: 749px) {
+  .sticky-showcase__item-content {
+    padding: 25px;
+  }
+}
+
+.sticky-showcase__item-tag {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--color-accent);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.sticky-showcase__item-title {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  margin: 0 0 15px 0;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  position: relative;
+  display: inline-block;
+}
+
+.sticky-showcase__item-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 1px;
+  background-color: var(--color-accent);
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sticky-showcase__item:hover .sticky-showcase__item-title::after {
+  width: 100%;
+}
+
+.sticky-showcase__item-desc {
+  font-size: var(--font-size-body);
+  line-height: 1.8;
+  opacity: 0.7;
+  margin: 0;
+}

@@ -1,0 +1,103 @@
+.floating-categories {
+  width: 100%;
+}
+
+.floating-categories__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin-top: 50px;
+}
+
+@media (max-width: 991px) {
+  .floating-categories__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 575px) {
+  .floating-categories__grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.floating-categories__card {
+  position: relative;
+  aspect-ratio: 3/4;
+  background-color: var(--color-bg);
+  border: 1px solid rgba(var(--color-border-rgb), 0.1);
+  border-radius: var(--card-border-radius);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+  display: flex;
+  align-items: flex-end;
+  padding: 30px;
+  cursor: pointer;
+  will-change: transform;
+  transform: translateY(0);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.6s ease;
+}
+
+.floating-categories__card-media {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.floating-categories__card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.floating-categories__card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(18, 18, 18, 0.7) 0%, rgba(18, 18, 18, 0) 60%);
+  z-index: 2;
+  transition: opacity 0.5s ease;
+}
+
+.floating-categories__card-content {
+  position: relative;
+  z-index: 3;
+  color: #ffffff;
+  width: 100%;
+}
+
+.floating-categories__card-title {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 300;
+  text-transform: uppercase;
+  margin: 0;
+  letter-spacing: 0.05em;
+}
+
+.floating-categories__card-count {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-top: 8px;
+  display: block;
+  opacity: 0.8;
+  transition: opacity 0.5s ease;
+}
+
+.floating-categories__card:hover {
+  border-color: var(--color-accent);
+}
+
+.floating-categories__card:hover .floating-categories__card-img {
+  transform: scale(1.06);
+}

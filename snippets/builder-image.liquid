@@ -1,0 +1,11 @@
+<div class="builder-image-block" style="--alignment: {{ block.settings.alignment }};">
+  {%- if block.settings.image != blank -%}
+    <img class="builder-image-block__img animate-on-scroll" 
+         src="{{ block.settings.image | image_url: width: 1200 }}" 
+         alt="{{ block.settings.image.alt | default: 'Maison custom curation' | escape }}" 
+         loading="lazy"
+         style="width: {{ block.settings.image_width }}%;">
+  {%- else -%}
+    {{ 'image' | placeholder_svg_tag: 'placeholder-svg builder-image-block__img animate-on-scroll' }}
+  {%- endif -%}
+</div>

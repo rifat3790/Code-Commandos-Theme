@@ -1,0 +1,75 @@
+.scrolling-words {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.scrolling-words__track {
+  display: flex;
+  white-space: nowrap;
+  gap: 60px;
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.scrolling-words__track:hover .scrolling-words__word {
+  opacity: 0.15;
+}
+
+.scrolling-words__word {
+  font-family: var(--font-heading);
+  font-size: 6vw;
+  font-weight: 300;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  letter-spacing: 0.05em;
+  transition: opacity 0.4s ease, color 0.4s ease;
+  position: relative;
+}
+
+.scrolling-words__word:hover {
+  opacity: 1 !important;
+  color: var(--color-accent) !important;
+}
+
+/* Hover dynamic image reveal backdrop */
+.scrolling-words__backdrop {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  width: 320px;
+  height: 420px;
+  border-radius: var(--card-border-radius);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), 
+              visibility 0.5s;
+  pointer-events: none;
+  z-index: 1;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+}
+
+.scrolling-words__backdrop.active {
+  opacity: 0.9;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.scrolling-words__backdrop-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scrolling-words__backdrop-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(18, 18, 18, 0.2);
+}

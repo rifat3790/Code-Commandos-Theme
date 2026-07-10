@@ -1,0 +1,7 @@
+{%- if block.settings.label != blank and block.settings.link != blank -%}
+  <div class="builder-button-block" style="--alignment: {{ block.settings.alignment }};">
+    <a href="{{ block.settings.link }}" class="{{ block.settings.style }}">
+      {{ block.settings.label | escape }}
+    </a>
+  </div>
+{%- endif -%}

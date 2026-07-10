@@ -1,0 +1,110 @@
+.split-video-hero {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.split-video-hero__wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 80vh;
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .split-video-hero__wrapper {
+    grid-template-columns: 1fr;
+    min-height: 90vh;
+  }
+}
+
+.split-video-hero__left,
+.split-video-hero__right {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+}
+
+.split-video-hero__media-wrapper {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.split-video-hero__video,
+.split-video-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.split-video-hero__left:hover .split-video-hero__video,
+.split-video-hero__right:hover .split-video-hero__img {
+  transform: scale(1.05);
+}
+
+.split-video-hero__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.1) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.split-video-hero__content {
+  position: absolute;
+  bottom: 60px;
+  left: 60px;
+  right: 60px;
+  z-index: 3;
+  color: #ffffff;
+  pointer-events: auto;
+}
+
+@media (max-width: 749px) {
+  .split-video-hero__content {
+    bottom: 40px;
+    left: 20px;
+    right: 20px;
+  }
+}
+
+.split-video-hero__tag {
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-accent, #c5a880);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.split-video-hero__title {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  margin: 0 0 15px 0;
+  text-transform: uppercase;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+}
+
+@media (min-width: 992px) {
+  .split-video-hero__title {
+    font-size: 40px;
+  }
+}
+
+.split-video-hero__text {
+  font-size: 13px;
+  line-height: 1.6;
+  opacity: 0.85;
+  margin-bottom: 25px;
+  max-width: 480px;
+}

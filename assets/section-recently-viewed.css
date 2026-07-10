@@ -1,0 +1,9 @@
+/* Recently Viewed Section Styling */
+.recently-viewed-section {
+  position: relative;
+  width: 100%;
+}
+
+.recently-viewed-grid {
+  align-items: stretch;
+}

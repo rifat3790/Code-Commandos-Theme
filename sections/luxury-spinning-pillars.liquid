@@ -1,0 +1,158 @@
+{{ 'section-luxury-spinning-pillars.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="spinning-pillars color-{{ section.settings.color_scheme }} section-{{ section.id }}-padding" id="LuxurySpinningPillars-{{ section.id }}">
+  <div class="section-container-{{ section.settings.container_type }}">
+
+    {%- if section.settings.title != blank or section.settings.subtitle != blank -%}
+      <div class="featured-collection__header text-align-center animate-on-scroll" style="margin-bottom: 50px;">
+        {%- if section.settings.subtitle != blank -%}
+          <span class="featured-collection__subheading" style="display: block;">{{ section.settings.subtitle | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.title != blank -%}
+          <h2 class="featured-collection__heading" style="margin: 10px 0 0 0;">{{ section.settings.title | escape }}</h2>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="spinning-pillars__grid">
+      {%- for block in section.blocks -%}
+        <div class="spinning-pillars__card animate-on-scroll" {{ block.shopify_attributes }}>
+          <div class="spinning-pillars__icon-wrapper">
+            {%- case block.settings.icon -%}
+              {%- when 'globe' -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+              {%- when 'shield' -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              {%- when 'star' -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              {%- when 'feather' -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><line x1="16" y1="8" x2="2" y2="22"></line><line x1="17.5" y1="15" x2="9" y2="15"></line></svg>
+            {%- endcase -%}
+          </div>
+          <h3 class="spinning-pillars__title">{{ block.settings.title | escape }}</h3>
+          <p class="spinning-pillars__desc">{{ block.settings.description | escape }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Luxury Spinning Pillars",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Maison Pillars"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "The Principles of Maison"
+    },
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" },
+        { "value": "fullwidth", "label": "Full Width (Edge-to-Edge)" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pillar_block",
+      "name": "Pillar Block",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Pillar Icon",
+          "options": [
+            { "value": "globe", "label": "Globe / Planet" },
+            { "value": "shield", "label": "Shield / Protection" },
+            { "value": "star", "label": "Star / Premium" },
+            { "value": "feather", "label": "Feather / Silk" }
+          ],
+          "default": "star"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Atelier Standards"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Every single cut is tailored using centuries-old techniques refined by Italian craftsmen."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Spinning Pillars",
+      "blocks": [
+        { "type": "pillar_block", "settings": { "title": "Atelier Tailoring", "icon": "feather" } },
+        { "type": "pillar_block", "settings": { "title": "Certified Origin", "icon": "shield" } },
+        { "type": "pillar_block", "settings": { "title": "Gold Standard quality", "icon": "star" } },
+        { "type": "pillar_block", "settings": { "title": "Carbon Neutral Shipping", "icon": "globe" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

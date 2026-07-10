@@ -1,0 +1,816 @@
+{
+  "sections": {
+    "hero_banner": {
+      "type": "hero-banner",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "subheading": "New Season Arrivals",
+            "heading": "The Art of Elegance",
+            "text_alignment": "center",
+            "button_label": "Explore Collection"
+          }
+        }
+      },
+      "block_order": [
+        "slide_1"
+      ],
+      "settings": {
+        "container_type": "default",
+        "overlay": true,
+        "enable_parallax": true
+      }
+    },
+    "luxury_marquee": {
+      "type": "luxury-marquee",
+      "blocks": {
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "text": "Maison Artisanal Craftsmanship",
+            "show_star": true
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "text": "Complementary Worldwide Shipping",
+            "show_star": true
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "Maison Gold Member Access",
+            "show_star": true
+          }
+        }
+      },
+      "block_order": [
+        "text_1",
+        "text_2",
+        "text_3"
+      ],
+      "settings": {
+        "direction": "left",
+        "speed": 24,
+        "pause_on_hover": true,
+        "gap": 60,
+        "font_size": 16,
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "container_type": "default",
+        "subheading": "Selected Pieces",
+        "heading": "Featured Collections",
+        "products_to_show": 4,
+        "card_layout_override": "minimal",
+        "show_view_all": true,
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "luxury_collection_split": {
+      "type": "luxury-collection-split",
+      "blocks": {
+        "col_1": {
+          "type": "collection",
+          "settings": {
+            "subheading": "Atelier Curations",
+            "title": "L'Homme Capsule",
+            "btn_label": "Discover Piece",
+            "alignment": "center",
+            "overlay_opacity": 30
+          }
+        },
+        "col_2": {
+          "type": "collection",
+          "settings": {
+            "subheading": "Atelier Curations",
+            "title": "La Femme Capsule",
+            "btn_label": "Discover Piece",
+            "alignment": "center",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "col_1",
+        "col_2"
+      ],
+      "settings": {
+        "container_type": "default",
+        "subheading": "Premium Curations",
+        "heading": "Maison Editions",
+        "asymmetric": true,
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "product_bundle": {
+      "type": "product-bundle",
+      "settings": {
+        "container_type": "default",
+        "subheading": "Curated Collections",
+        "heading": "The Ultimate Luxury Routine",
+        "discount_percent": 15,
+        "summary_title": "Luxury Routine Summary",
+        "summary_text": "Combine these premium pieces to achieve flawless results. Get an exclusive discount when checking out as a set.",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "luxury_hotspots": {
+      "type": "luxury-hotspots",
+      "blocks": {
+        "pin_1": {
+          "type": "hotspot",
+          "settings": {
+            "x_position": 30,
+            "y_position": 40,
+            "card_position": "top"
+          }
+        },
+        "pin_2": {
+          "type": "hotspot",
+          "settings": {
+            "x_position": 70,
+            "y_position": 55,
+            "card_position": "bottom"
+          }
+        }
+      },
+      "block_order": [
+        "pin_1",
+        "pin_2"
+      ],
+      "settings": {
+        "container_type": "default",
+        "subheading": "Shop the Room",
+        "heading": "Interactive Lookbook",
+        "overlay_opacity": 15,
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "luxury_split_slideshow": {
+      "type": "luxury-split-slideshow",
+      "blocks": {
+        "slide_1": {
+          "type": "image"
+        },
+        "slide_2": {
+          "type": "image"
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2"
+      ],
+      "settings": {
+        "container_type": "default",
+        "subheading": "Maison Signature",
+        "heading": "Couture Design Statement",
+        "text": "Discover the art of luxury tailoring and modern craftsmanship. Made using finest materials, each slide represents a unique bespoke story.",
+        "btn_label": "Explore Maison",
+        "alignment": "left",
+        "slideshow_interval": 4,
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "video_text": {
+      "type": "video-text",
+      "settings": {
+        "container_type": "default",
+        "layout_order": "video-first",
+        "subheading": "Brand Narrative",
+        "heading": "Uncompromising Quality & Luxury Craftsmanship",
+        "text": "<p>Our pieces are designed for individuals who appreciate the luxury of detail, combining time-honored artisanal methods with contemporary silhouettes.</p>",
+        "button_label": "Discover Our Atelier",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "luxury_story_timeline": {
+      "type": "luxury-story-timeline",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "EST. 1920",
+            "slide_subheading": "Crafting Details",
+            "slide_heading": "The First Workshop",
+            "text": "Founded with the mission of delivering unmatched bespoke quality, our team started in the heart of Paris creating leather accessories."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "1960",
+            "slide_subheading": "Bespoke expansion",
+            "slide_heading": "International Atelier",
+            "text": "Expanding our artisan base to Milan and London, crafting high-end premium leather wear for exclusive boutiques worldwide."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "TODAY",
+            "slide_subheading": "Modern Luxury Maison",
+            "slide_heading": "Digital Flagship",
+            "text": "Introducing interactive bespoke galleries, allowing modern collectors to acquire curated pieces online with global white-glove concierge delivery."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "container_type": "default",
+        "subheading": "Our Heritage",
+        "heading": "Maison Chronicles",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "luxury_newsletter": {
+      "type": "luxury-newsletter",
+      "settings": {
+        "container_type": "container",
+        "subheading": "Exclusive Access",
+        "heading": "Subscribe to Maison Letter",
+        "text": "Join our inner circle to receive collections previews, private updates, and invitations to exclusive member events.",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "luxury_collection_list": {
+      "type": "luxury-collection-list",
+      "blocks": {
+        "col_item_1": {
+          "type": "collection_item",
+          "settings": {
+            "title": "Silk Creations"
+          }
+        },
+        "col_item_2": {
+          "type": "collection_item",
+          "settings": {
+            "title": "Bespoke Leathers"
+          }
+        },
+        "col_item_3": {
+          "type": "collection_item",
+          "settings": {
+            "title": "Cashmere Knitwear"
+          }
+        }
+      },
+      "block_order": [
+        "col_item_1",
+        "col_item_2",
+        "col_item_3"
+      ],
+      "settings": {
+        "container_type": "default",
+        "subheading": "Shop by Department",
+        "heading": "Luxury Curations",
+        "card_shape": "circle",
+        "columns": 3,
+        "show_product_count": true
+      }
+    },
+    "featured_promotion": {
+      "type": "luxury-featured-promotion",
+      "settings": {
+        "container_type": "default",
+        "float_title": "HERITAGE COLLECT",
+        "float_desc": "Strictly limited to 50 numbered pieces.",
+        "subheading": "Private Release",
+        "heading": "The Maison Masterpiece",
+        "text": "Indulge in artisanal leather linings and raw silk borders, refined carefully by generations of family craftsmen."
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "t_1": {
+          "type": "testimonial",
+          "settings": {
+            "stars": 5,
+            "quote": "The design quality, luxury texture, and client support are outstanding. Every detail is carefully considered, creating a truly premium experience.",
+            "author": "Charlotte Vane",
+            "author_title": "Luxury Collector"
+          }
+        },
+        "t_2": {
+          "type": "testimonial",
+          "settings": {
+            "stars": 5,
+            "quote": "Simply magnificent. The materials have a unique texture, and the presentation exceeded all my expectations.",
+            "author": "Marcus Sterling",
+            "author_title": "Vogue Editor"
+          }
+        }
+      },
+      "block_order": [
+        "t_1",
+        "t_2"
+      ],
+      "settings": {
+        "container_type": "container",
+        "padding_top": 100,
+        "padding_bottom": 100
+      }
+    },
+    "luxury_atelier_services": {
+      "type": "luxury-atelier-services",
+      "blocks": {
+        "s_1": {
+          "type": "service",
+          "settings": {
+            "icon": "scissors",
+            "title": "Bespoke Atelier Alterations",
+            "description": "Perfect silhouettes hand-adjusted to your measurements in our local fitting suites."
+          }
+        },
+        "s_2": {
+          "type": "service",
+          "settings": {
+            "icon": "sparkles",
+            "title": "Private Concierge Styling",
+            "description": "One-on-one virtual or in-person curation by our professional fashion consultants."
+          }
+        },
+        "s_3": {
+          "type": "service",
+          "settings": {
+            "icon": "truck",
+            "title": "Complimentary Climate Shipping",
+            "description": "Premium carbon-neutral global delivery in signature climate-controlled packaging."
+          }
+        }
+      },
+      "block_order": [
+        "s_1",
+        "s_2",
+        "s_3"
+      ],
+      "settings": {
+        "container_type": "default",
+        "subheading": "Maison Experience",
+        "heading": "Services & Signature Pillars",
+        "columns": 3,
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "luxury_gallery_grid": {
+      "type": "luxury-gallery-grid",
+      "blocks": {
+        "item_1": {
+          "type": "gallery_item",
+          "settings": {
+            "tag": "Maison Editorial",
+            "title": "Sartorial Curation",
+            "grid_width": "8",
+            "aspect_ratio": "auto"
+          }
+        },
+        "item_2": {
+          "type": "gallery_item",
+          "settings": {
+            "tag": "Parisian Heritage",
+            "title": "La Collection",
+            "grid_width": "4",
+            "aspect_ratio": "3/4"
+          }
+        },
+        "item_3": {
+          "type": "gallery_item",
+          "settings": {
+            "tag": "Tailoring Excellence",
+            "title": "Atelier Details",
+            "grid_width": "4",
+            "aspect_ratio": "1/1"
+          }
+        },
+        "item_4": {
+          "type": "gallery_item",
+          "settings": {
+            "tag": "Saison Summer",
+            "title": "Lightweight Linen",
+            "grid_width": "4",
+            "aspect_ratio": "1/1"
+          }
+        },
+        "item_5": {
+          "type": "gallery_item",
+          "settings": {
+            "tag": "Luxury Accents",
+            "title": "Accessories Curation",
+            "grid_width": "4",
+            "aspect_ratio": "1/1"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5"
+      ],
+      "settings": {
+        "subtitle": "Visual Curations",
+        "title": "The Gallery",
+        "container_type": "default",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "luxury_comparison": {
+      "type": "luxury-product-comparison",
+      "blocks": {
+        "row_1": {
+          "type": "feature_row",
+          "settings": {
+            "title": "Material Quality",
+            "our_text": "100% Organic Mulberry Silk",
+            "other_text": "Synthetic Polyester Blend"
+          }
+        },
+        "row_2": {
+          "type": "feature_row",
+          "settings": {
+            "title": "Thread Count",
+            "our_text": "22 Momme Weight",
+            "other_text": "12 Momme Weight"
+          }
+        },
+        "row_3": {
+          "type": "feature_row",
+          "settings": {
+            "title": "Tailoring Type",
+            "our_text": "Hand-stitched French Seams",
+            "other_text": "Standard Machine Overlock"
+          }
+        },
+        "row_4": {
+          "type": "feature_row",
+          "settings": {
+            "title": "Origin",
+            "our_text": "Como, Italy",
+            "other_text": "Generic Mass Factory"
+          }
+        },
+        "row_5": {
+          "type": "feature_row",
+          "settings": {
+            "title": "Carbon Neutral Delivery",
+            "our_type": "check",
+            "other_type": "cross"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5"
+      ],
+      "settings": {
+        "subtitle": "Honest Distinction",
+        "title": "Maison vs Others",
+        "container_type": "container",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "interactive_story_tabs": {
+      "type": "luxury-interactive-story",
+      "blocks": {
+        "step_1": {
+          "type": "story_step",
+          "settings": {
+            "title": "Selection of Materials",
+            "tag": "Como, Italy"
+          }
+        },
+        "step_2": {
+          "type": "story_step",
+          "settings": {
+            "title": "Artisanal Tailoring",
+            "tag": "Atelier Milan"
+          }
+        },
+        "step_3": {
+          "type": "story_step",
+          "settings": {
+            "title": "Signature Finishing",
+            "tag": "Maison Standard"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "container_type": "default",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "spinning_pillars": {
+      "type": "luxury-spinning-pillars",
+      "blocks": {
+        "p_1": {
+          "type": "pillar_block",
+          "settings": {
+            "title": "Atelier Tailoring",
+            "icon": "feather"
+          }
+        },
+        "p_2": {
+          "type": "pillar_block",
+          "settings": {
+            "title": "Certified Origin",
+            "icon": "shield"
+          }
+        },
+        "p_3": {
+          "type": "pillar_block",
+          "settings": {
+            "title": "Gold Standard Quality",
+            "icon": "star"
+          }
+        },
+        "p_4": {
+          "type": "pillar_block",
+          "settings": {
+            "title": "Carbon Neutral Shipping",
+            "icon": "globe"
+          }
+        }
+      },
+      "block_order": [
+        "p_1",
+        "p_2",
+        "p_3",
+        "p_4"
+      ],
+      "settings": {
+        "subtitle": "Maison Pillars",
+        "title": "The Principles of Maison",
+        "container_type": "default",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "lookbook_slider": {
+      "type": "luxury-editorial-lookbook",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "x_1": 35,
+            "y_1": 42,
+            "x_2": 65,
+            "y_2": 58
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "x_1": 25,
+            "y_1": 35,
+            "x_2": 75,
+            "y_2": 65
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2"
+      ],
+      "settings": {
+        "subtitle": "Interactive Lookbook",
+        "title": "Sartorial Collections",
+        "container_type": "default",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "sticky_showcase": {
+      "type": "luxury-sticky-showcase",
+      "blocks": {
+        "item_1": {
+          "type": "showcase_item",
+          "settings": {
+            "title": "Como Silk Sourcing",
+            "tag": "Chapter 01"
+          }
+        },
+        "item_2": {
+          "type": "showcase_item",
+          "settings": {
+            "title": "Atelier Parisian Assembly",
+            "tag": "Chapter 02"
+          }
+        },
+        "item_3": {
+          "type": "showcase_item",
+          "settings": {
+            "title": "Finishing and Hand-Polishing",
+            "tag": "Chapter 03"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3"
+      ],
+      "settings": {
+        "subheading": "Maison Craft",
+        "heading": "Artisanal Chapters",
+        "container_type": "default",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "circular_text": {
+      "type": "luxury-circular-text",
+      "blocks": {
+        "phrase_1": {
+          "type": "text_phrase",
+          "settings": {
+            "phrase": "ATELIER MAISON SILK"
+          }
+        },
+        "phrase_2": {
+          "type": "text_phrase",
+          "settings": {
+            "phrase": "ORGANIC TAILORING"
+          }
+        },
+        "phrase_3": {
+          "type": "text_phrase",
+          "settings": {
+            "phrase": "PARIS MILAN"
+          }
+        }
+      },
+      "block_order": [
+        "phrase_1",
+        "phrase_2",
+        "phrase_3"
+      ],
+      "settings": {
+        "subheading": "Visual Seals",
+        "heading": "Atelier Certifications",
+        "container_type": "default",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "parallax_lookbook": {
+      "type": "luxury-parallax-lookbook",
+      "blocks": {
+        "p_item_1": {
+          "type": "lookbook_item",
+          "settings": {
+            "grid_width": "8",
+            "title": "Silk Atelier Pieces"
+          }
+        },
+        "p_item_2": {
+          "type": "lookbook_item",
+          "settings": {
+            "grid_width": "4",
+            "title": "Como Sourcing"
+          }
+        },
+        "p_item_3": {
+          "type": "lookbook_item",
+          "settings": {
+            "grid_width": "6",
+            "title": "Handcrafted Tailoring"
+          }
+        },
+        "p_item_4": {
+          "type": "lookbook_item",
+          "settings": {
+            "grid_width": "6",
+            "title": "Signature Finishing"
+          }
+        }
+      },
+      "block_order": [
+        "p_item_1",
+        "p_item_2",
+        "p_item_3",
+        "p_item_4"
+      ],
+      "settings": {
+        "subtitle": "Saison Lookbook",
+        "title": "Minimalist Parallax Grid",
+        "container_type": "default",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "brand_dna": {
+      "type": "luxury-brand-dna",
+      "blocks": {
+        "dna_1": {
+          "type": "dna_item",
+          "settings": {
+            "title": "Artisanal Alignment",
+            "icon": "scissors"
+          }
+        },
+        "dna_2": {
+          "type": "dna_item",
+          "settings": {
+            "title": "Breathable Silk",
+            "icon": "wind"
+          }
+        },
+        "dna_3": {
+          "type": "dna_item",
+          "settings": {
+            "title": "Como Heritage",
+            "icon": "sun"
+          }
+        },
+        "dna_4": {
+          "type": "dna_item",
+          "settings": {
+            "title": "Ethical Sourcing",
+            "icon": "heart"
+          }
+        }
+      },
+      "block_order": [
+        "dna_1",
+        "dna_2",
+        "dna_3",
+        "dna_4"
+      ],
+      "settings": {
+        "subtitle": "Maison Attributes",
+        "title": "The Blueprint of Quality",
+        "container_type": "default",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "floating_promo": {
+      "type": "luxury-floating-product-promo",
+      "settings": {
+        "tag": "Maison Limited Edition",
+        "container_type": "default",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    }
+  },
+  "order": [
+    "hero_banner",
+    "luxury_marquee",
+    "featured_collection",
+    "luxury_collection_split",
+    "product_bundle",
+    "luxury_hotspots",
+    "luxury_split_slideshow",
+    "video_text",
+    "luxury_story_timeline",
+    "luxury_collection_list",
+    "luxury_atelier_services",
+    "luxury_gallery_grid",
+    "luxury_comparison",
+    "interactive_story_tabs",
+    "spinning_pillars",
+    "lookbook_slider",
+    "sticky_showcase",
+    "circular_text",
+    "parallax_lookbook",
+    "brand_dna",
+    "floating_promo",
+    "featured_promotion",
+    "luxury_newsletter",
+    "testimonials"
+  ]
+}

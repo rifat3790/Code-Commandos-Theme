@@ -1,0 +1,246 @@
+{{ 'section-luxury-editorial-lookbook.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="lookbook-slider color-{{ section.settings.color_scheme }} section-{{ section.id }}-padding" id="LuxuryLookbook-{{ section.id }}" data-section-id="{{ section.id }}">
+  <div class="section-container-{{ section.settings.container_type }}">
+
+    {%- if section.settings.title != blank or section.settings.subtitle != blank -%}
+      <div class="featured-collection__header text-align-center animate-on-scroll" style="margin-bottom: 50px;">
+        {%- if section.settings.subtitle != blank -%}
+          <span class="featured-collection__subheading" style="display: block;">{{ section.settings.subtitle | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.title != blank -%}
+          <h2 class="featured-collection__heading" style="margin: 10px 0 0 0;">{{ section.settings.title | escape }}</h2>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="lookbook-slider__container animate-on-scroll">
+      {%- for block in section.blocks -%}
+        <div class="lookbook-slider__slide {% if forloop.first %}active{% endif %}" data-slide-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            <img class="lookbook-slider__img" src="{{ block.settings.image | image_url: width: 1400 }}" alt="Editorial Lookbook Slide" loading="lazy">
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg lookbook-slider__img' }}
+          {%- endif -%}
+
+          <!-- Hotspot 1 -->
+          {%- if block.settings.product_1 != blank -%}
+            {%- assign prod_1 = block.settings.product_1 -%}
+            <div class="lookbook-slider__hotspot" style="top: {{ block.settings.y_1 }}%; left: {{ block.settings.x_1 }}%;">
+              <div class="lookbook-slider__hotspot-dot" aria-label="View product {{ prod_1.title | escape }}"></div>
+              <div class="lookbook-slider__hotspot-popup">
+                <img class="lookbook-slider__popup-img" src="{{ prod_1.featured_media | image_url: width: 300 }}" alt="{{ prod_1.title | escape }}">
+                <h4 class="lookbook-slider__popup-title">{{ prod_1.title }}</h4>
+                <span class="lookbook-slider__popup-price">{{ prod_1.price | money }}</span>
+                <a href="{{ prod_1.url }}" class="lookbook-slider__popup-btn">Explore Piece</a>
+              </div>
+            </div>
+          {%- endif -%}
+
+          <!-- Hotspot 2 -->
+          {%- if block.settings.product_2 != blank -%}
+            {%- assign prod_2 = block.settings.product_2 -%}
+            <div class="lookbook-slider__hotspot" style="top: {{ block.settings.y_2 }}%; left: {{ block.settings.x_2 }}%;">
+              <div class="lookbook-slider__hotspot-dot" aria-label="View product {{ prod_2.title | escape }}"></div>
+              <div class="lookbook-slider__hotspot-popup">
+                <img class="lookbook-slider__popup-img" src="{{ prod_2.featured_media | image_url: width: 300 }}" alt="{{ prod_2.title | escape }}">
+                <h4 class="lookbook-slider__popup-title">{{ prod_2.title }}</h4>
+                <span class="lookbook-slider__popup-price">{{ prod_2.price | money }}</span>
+                <a href="{{ prod_2.url }}" class="lookbook-slider__popup-btn">Explore Piece</a>
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <!-- Indicator Dots -->
+    <div class="lookbook-slider__nav-dots">
+      {%- for block in section.blocks -%}
+        <button type="button" class="lookbook-slider__dot {% if forloop.first %}active{% endif %}" data-dot-trigger="{{ forloop.index0 }}" aria-label="Go to slide {{ forloop.index }}"></button>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const slider = document.getElementById('LuxuryLookbook-{{ section.id }}');
+    if (!slider) return;
+
+    const slides = slider.querySelectorAll('[data-slide-index]');
+    const dots = slider.querySelectorAll('[data-dot-trigger]');
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', function() {
+        const index = this.getAttribute('data-dot-trigger');
+        
+        dots.forEach(d => d.classList.remove('active'));
+        slides.forEach(s => s.classList.remove('active'));
+
+        this.classList.add('active');
+        const targetSlide = slider.querySelector(`[data-slide-index="${index}"]`);
+        if (targetSlide) {
+          targetSlide.classList.add('active');
+        }
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Luxury Lookbook Slider",
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Interactive Lookbook"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Sartorial Collections"
+    },
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" },
+        { "value": "fullwidth", "label": "Full Width (Edge-to-Edge)" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Lookbook Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Slide Background Image"
+        },
+        {
+          "type": "header",
+          "content": "Hotspot 1 Settings"
+        },
+        {
+          "type": "product",
+          "id": "product_1",
+          "label": "Target Product 1"
+        },
+        {
+          "type": "range",
+          "id": "x_1",
+          "min": 5,
+          "max": 95,
+          "step": 1,
+          "unit": "%",
+          "label": "X Position (Horizontal)",
+          "default": 30
+        },
+        {
+          "type": "range",
+          "id": "y_1",
+          "min": 5,
+          "max": 95,
+          "step": 1,
+          "unit": "%",
+          "label": "Y Position (Vertical)",
+          "default": 40
+        },
+        {
+          "type": "header",
+          "content": "Hotspot 2 Settings"
+        },
+        {
+          "type": "product",
+          "id": "product_2",
+          "label": "Target Product 2"
+        },
+        {
+          "type": "range",
+          "id": "x_2",
+          "min": 5,
+          "max": 95,
+          "step": 1,
+          "unit": "%",
+          "label": "X Position (Horizontal)",
+          "default": 70
+        },
+        {
+          "type": "range",
+          "id": "y_2",
+          "min": 5,
+          "max": 95,
+          "step": 1,
+          "unit": "%",
+          "label": "Y Position (Vertical)",
+          "default": 60
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Lookbook Slider",
+      "blocks": [
+        { "type": "slide", "settings": { "x_1": 35, "y_1": 42, "x_2": 65, "y_2": 58 } },
+        { "type": "slide", "settings": { "x_1": 25, "y_1": 35, "x_2": 75, "y_2": 65 } }
+      ]
+    }
+  ]
+}
+{% endschema %}

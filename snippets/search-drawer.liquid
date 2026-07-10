@@ -1,0 +1,49 @@
+{{ 'component-search-popup.css' | asset_url | stylesheet_tag }}
+
+<div class="search-popup" id="SearchPopup">
+  <div class="search-popup__overlay js-search-close"></div>
+  <div class="search-popup__container">
+    
+    <button type="button" class="search-popup__close js-search-close" aria-label="Close search">
+      {% render 'icons', icon: 'close' %}
+    </button>
+
+    <div class="search-popup__inner">
+      <h3 class="search-popup__title">Search our Atelier</h3>
+      
+      <form action="/search" method="get" role="search" class="search-popup__form">
+        <input type="text" name="q" placeholder="Type here..." class="search-popup__input" autocomplete="off">
+        <button type="submit" class="search-popup__btn" aria-label="Submit search">
+          {% render 'icons', icon: 'search' %}
+        </button>
+      </form>
+
+      <!-- Suggested Products Block with unique look -->
+      <div class="search-popup__suggestions">
+        <span class="search-popup__suggestions-label">Suggested Curations</span>
+        <div class="search-popup__suggestions-grid">
+          {%- assign search_collection = settings.upsell_collection | default: collections.all -%}
+          {%- if search_collection != blank and search_collection.products.size > 0 -%}
+            {%- for prod in search_collection.products limit: 3 -%}
+              <a href="{{ prod.url }}" class="search-popup__suggested-item">
+                <div class="search-popup__suggested-media">
+                  {%- if prod.featured_media != blank -%}
+                    <img src="{{ prod.featured_media.preview_image | image_url: width: 100 }}" alt="{{ prod.title | escape }}" loading="lazy">
+                  {%- endif -%}
+                </div>
+                <div class="search-popup__suggested-info">
+                  <span class="search-popup__suggested-title">{{ prod.title | escape }}</span>
+                  <span class="search-popup__suggested-price">{{ prod.price | money }}</span>
+                </div>
+              </a>
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script src="{{ 'component-search-popup.js' | asset_url }}" defer></script>

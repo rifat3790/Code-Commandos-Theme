@@ -1,0 +1,173 @@
+<section class="error-404-section color-scheme--{{ section.settings.color_scheme | default: '1' }}">
+  <div class="section-container-container">
+    <div class="error-404__content animate-on-scroll">
+      
+      <!-- Premium Animated Visual -->
+      <div class="error-404__art-wrapper">
+        <span class="error-404__number">404</span>
+        <div class="error-404__line"></div>
+      </div>
+
+      <h1 class="error-404__title">Lost in Craftsmanship</h1>
+      <p class="error-404__text">The page you are looking for does not exist or has been moved to our archives.</p>
+
+      <!-- Integrated Search Box -->
+      <div class="error-404__search-form-wrapper">
+        <form action="/search" method="get" role="search" class="error-404__search-form">
+          <input type="text" name="q" placeholder="Search our collections..." class="error-404__search-input" required>
+          <button type="submit" class="error-404__search-btn" aria-label="Submit search">
+            {% render 'icons', icon: 'search' %}
+          </button>
+        </form>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="error-404__actions">
+        <a href="/" class="btn-primary error-404__btn">Return to Maison</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .error-404-section {
+    padding: 120px 0;
+    text-align: center;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  .error-404__content {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .error-404__art-wrapper {
+    position: relative;
+    margin-bottom: 30px;
+  }
+
+  .error-404__number {
+    font-family: var(--font-heading);
+    font-size: 130px;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: var(--color-primary);
+    opacity: 0.15;
+    animation: pulseNumber 3s infinite ease-in-out;
+  }
+
+  .error-404__line {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    width: 80px;
+    height: 1px;
+    background-color: var(--color-accent);
+    transform: translateX(-50%);
+    animation: expandLine 1.5s ease-out forwards;
+  }
+
+  .error-404__title {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 400;
+    margin: 0 0 15px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--color-text);
+  }
+
+  .error-404__text {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.7;
+    opacity: 0.75;
+    margin: 0 0 40px 0;
+    max-width: 450px;
+  }
+
+  .error-404__search-form-wrapper {
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 40px;
+  }
+
+  .error-404__search-form {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 8px;
+  }
+
+  .error-404__search-input {
+    width: 100%;
+    border: none !important;
+    background: none !important;
+    font-size: 14px;
+    color: var(--color-text);
+    outline: none !important;
+    font-family: var(--font-body);
+  }
+
+  .error-404__search-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-text);
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+  }
+
+  .error-404__search-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .error-404__btn {
+    padding: 14px 45px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: 500;
+    display: inline-block;
+    text-decoration: none;
+  }
+
+  /* Keyframe Animations */
+  @keyframes pulseNumber {
+    0%, 100% { opacity: 0.15; transform: scale(1); }
+    50% { opacity: 0.22; transform: scale(1.03); }
+  }
+
+  @keyframes expandLine {
+    0% { width: 0; opacity: 0; }
+    100% { width: 80px; opacity: 1; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Luxury 404 Layout",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "options": [
+        { "value": "1", "label": "Scheme 1 (Light)" },
+        { "value": "2", "label": "Scheme 2 (Dark)" },
+        { "value": "3", "label": "Scheme 3 (Luxury Gold)" }
+      ],
+      "default": "1"
+    }
+  ]
+}
+{% endschema %}

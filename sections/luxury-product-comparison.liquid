@@ -1,0 +1,264 @@
+{{ 'section-luxury-product-comparison.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="luxury-comparison color-{{ section.settings.color_scheme }} section-{{ section.id }}-padding" id="LuxuryComparison-{{ section.id }}">
+  <div class="section-container-{{ section.settings.container_type }}">
+
+    {%- if section.settings.title != blank or section.settings.subtitle != blank -%}
+      <div class="featured-collection__header text-align-center animate-on-scroll" style="margin-bottom: 50px;">
+        {%- if section.settings.subtitle != blank -%}
+          <span class="featured-collection__subheading" style="display: block;">{{ section.settings.subtitle | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.title != blank -%}
+          <h2 class="featured-collection__heading" style="margin: 10px 0 0 0;">{{ section.settings.title | escape }}</h2>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="comparison__table-wrapper animate-on-scroll">
+      <table class="comparison__table">
+        <thead>
+          <tr class="comparison__row comparison__row--header">
+            <th class="comparison__cell comparison__cell--label">Specifications</th>
+            
+            <th class="comparison__cell">
+              <div class="comparison__cell--product-meta">
+                {%- if section.settings.our_image != blank -%}
+                  <img class="comparison__product-img" src="{{ section.settings.our_image | image_url: width: 200 }}" alt="{{ section.settings.our_title | escape }}">
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg comparison__product-img' }}
+                {%- endif -%}
+                <h3 class="comparison__product-title">{{ section.settings.our_title | default: 'Our Atelier Piece' }}</h3>
+                <span class="comparison__product-badge">{{ section.settings.our_badge | default: 'Maison Standard' }}</span>
+              </div>
+            </th>
+            
+            <th class="comparison__cell">
+              <div class="comparison__cell--product-meta">
+                {%- if section.settings.other_image != blank -%}
+                  <img class="comparison__product-img" src="{{ section.settings.other_image | image_url: width: 200 }}" alt="{{ section.settings.other_title | escape }}">
+                {%- else -%}
+                  {{ 'product-2' | placeholder_svg_tag: 'placeholder-svg comparison__product-img' }}
+                {%- endif -%}
+                <h3 class="comparison__product-title">{{ section.settings.other_title | default: 'Generic Market Alternative' }}</h3>
+                <span class="comparison__product-badge comparison__product-badge--alt">{{ section.settings.other_badge | default: 'Alternative' }}</span>
+              </div>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr class="comparison__row" {{ block.shopify_attributes }}>
+              <td class="comparison__cell comparison__cell--label">{{ block.settings.title }}</td>
+              
+              <td class="comparison__cell comparison__cell--our-value">
+                {%- if block.settings.our_type == 'check' -%}
+                  <span class="comparison__checkmark">✓</span>
+                {%- elsif block.settings.our_type == 'cross' -%}
+                  <span class="comparison__cross">✗</span>
+                {%- else -%}
+                  {{ block.settings.our_text | escape }}
+                {%- endif -%}
+              </td>
+              
+              <td class="comparison__cell comparison__cell--other-value">
+                {%- if block.settings.other_type == 'check' -%}
+                  <span class="comparison__checkmark">✓</span>
+                {%- elsif block.settings.other_type == 'cross' -%}
+                  <span class="comparison__cross">✗</span>
+                {%- else -%}
+                  {{ block.settings.other_text | escape }}
+                {%- endif -%}
+              </td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Luxury Comparison",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Honest Distinction"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Maison vs Others"
+    },
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" },
+        { "value": "fullwidth", "label": "Full Width (Edge-to-Edge)" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Our Product Details"
+    },
+    {
+      "type": "image_picker",
+      "id": "our_image",
+      "label": "Product Image"
+    },
+    {
+      "type": "text",
+      "id": "our_title",
+      "label": "Product Title",
+      "default": "Maison Silk Shirt"
+    },
+    {
+      "type": "text",
+      "id": "our_badge",
+      "label": "Product Badge",
+      "default": "Our Atelier standard"
+    },
+    {
+      "type": "header",
+      "content": "Competitor Details"
+    },
+    {
+      "type": "image_picker",
+      "id": "other_image",
+      "label": "Product Image"
+    },
+    {
+      "type": "text",
+      "id": "other_title",
+      "label": "Product Title",
+      "default": "Standard Silk Shirt"
+    },
+    {
+      "type": "text",
+      "id": "other_badge",
+      "label": "Product Badge",
+      "default": "Market Average"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature_row",
+      "name": "Feature Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Feature Name",
+          "default": "Material"
+        },
+        {
+          "type": "header",
+          "content": "Our Standard Value"
+        },
+        {
+          "type": "select",
+          "id": "our_type",
+          "label": "Display Type",
+          "options": [
+            { "value": "text", "label": "Custom Text" },
+            { "value": "check", "label": "Checkmark" },
+            { "value": "cross", "label": "Cross" }
+          ],
+          "default": "text"
+        },
+        {
+          "type": "text",
+          "id": "our_text",
+          "label": "Custom Text Value",
+          "default": "100% Organic Mulberry Silk"
+        },
+        {
+          "type": "header",
+          "content": "Market Standard Value"
+        },
+        {
+          "type": "select",
+          "id": "other_type",
+          "label": "Display Type",
+          "options": [
+            { "value": "text", "label": "Custom Text" },
+            { "value": "check", "label": "Checkmark" },
+            { "value": "cross", "label": "Cross" }
+          ],
+          "default": "text"
+        },
+        {
+          "type": "text",
+          "id": "other_text",
+          "label": "Custom Text Value",
+          "default": "Synthetic Polyester Blend"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Comparison",
+      "blocks": [
+        { "type": "feature_row", "settings": { "title": "Material Quality", "our_text": "100% Organic Mulberry Silk", "other_text": "Synthetic Polyester Blend" } },
+        { "type": "feature_row", "settings": { "title": "Thread Count", "our_text": "22 Momme Weight", "other_text": "12 Momme Weight" } },
+        { "type": "feature_row", "settings": { "title": "Tailoring Type", "our_text": "Hand-stitched French Seams", "other_text": "Standard Machine Overlock" } },
+        { "type": "feature_row", "settings": { "title": "Origin", "our_text": "Como, Italy", "other_text": "Generic Mass Factory" } },
+        { "type": "feature_row", "settings": { "title": "Carbon Neutral Delivery", "our_type": "check", "other_type": "cross" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

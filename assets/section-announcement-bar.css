@@ -1,0 +1,111 @@
+/* Announcement Bar Styling */
+.announcement-bar-section {
+  padding: 10px 0;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.announcement-bar__inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.announcement-bar__message {
+  margin: 0;
+  text-align: center;
+}
+
+/* Ticker Marquee Layout */
+.announcement-bar__marquee {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee__inner {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+.marquee__inner:hover {
+  animation-play-state: paused;
+}
+
+.marquee__item {
+  padding: 0 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.marquee__item::after {
+  content: "•";
+  margin-left: 40px;
+  opacity: 0.3;
+}
+
+.marquee__link {
+  color: var(--color-accent);
+  text-decoration: underline !important;
+  margin-left: 5px;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Countdown Clock Layout */
+.announcement-bar__countdown-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.countdown-label {
+  font-weight: 500;
+}
+
+.announcement-bar__timer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.timer-block {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 2px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.timer-num {
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.timer-unit {
+  font-size: 9px;
+  opacity: 0.6;
+  margin-left: 2px;
+}
+
+.timer-expired {
+  font-weight: 600;
+  color: #ff4444;
+}

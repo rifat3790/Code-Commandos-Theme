@@ -1,0 +1,169 @@
+{% comment %}
+  Renders a luxury product card.
+  Accepts:
+  - product: {Object} Product object (optional, handles placeholder)
+  - card_layout: {String} Overwrites the global settings.product_card_layout (minimal, classic, luxury-overlay)
+{% endcomment %}
+
+{%- liquid
+  assign layout_style = card_layout
+  if layout_style == 'global' or layout_style == blank
+    assign layout_style = settings.product_card_layout | default: 'minimal'
+  endif
+  assign quick_add_enabled = settings.enable_quick_add
+  assign show_swatches = settings.show_color_swatches
+  
+  if product != blank
+    assign current_variant = product.selected_or_first_available_variant
+    assign featured_image = product.featured_media.preview_image
+    assign secondary_image = product.media[1].preview_image
+    assign url = product.url
+    assign title = product.title
+    assign price = product.price
+    assign compare_at_price = product.compare_at_price
+    assign available = product.available
+    assign vendor = product.vendor
+  else
+    # Placeholder info
+    assign url = '#'
+    assign title = 'Luxury Product Item'
+    assign price = 12000
+    assign compare_at_price = 15000
+    assign available = true
+    assign vendor = 'Maison de Luxury'
+  endif
+-%}
+
+<div class="product-card product-card--{{ layout_style }} {% unless available %}product-card--sold-out{% endunless %}" data-product-id="{{ product.id }}">
+  <div class="product-card__media-wrapper hover-zoom-container">
+    
+    <!-- Badges -->
+    {%- if available == false -%}
+      <span class="badge badge--soldout" style="background-color: var(--color-primary); color: #ffffff;">{{ 'general.product.sold_out' | t }}</span>
+    {%- elsif compare_at_price > price -%}
+      {%- if settings.show_discount_badge -%}
+        {%- assign discount_percent = compare_at_price | minus: price | times: 100.0 | divided_by: compare_at_price | round -%}
+        <span class="badge badge--sale" style="background-color: var(--color-sale-badge); color: #ffffff;">{{ discount_percent }}% OFF</span>
+      {%- else -%}
+        <span class="badge badge--sale" style="background-color: var(--color-sale-badge); color: #ffffff;">{{ 'general.product.sale_price' | t }}</span>
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- liquid
+      assign badge_offset = 15
+      if available == false or compare_at_price > price
+        assign badge_offset = 45
+      endif
+    -%}
+    {%- for tag in product.tags -%}
+      {%- if tag contains 'badge:' -%}
+        {%- assign clean_badge = tag | remove: 'badge:' -%}
+        <span class="badge badge--new" style="top: {{ badge_offset }}px; background-color: var(--color-new-badge); color: #ffffff;">{{ clean_badge }}</span>
+        {%- assign badge_offset = badge_offset | plus: 30 -%}
+      {%- elsif tag contains 'tag_' -%}
+        {%- assign clean_badge = tag | remove: 'tag_' | replace: '_', ' ' -%}
+        <span class="badge badge--new" style="top: {{ badge_offset }}px; background-color: var(--color-new-badge); color: #ffffff;">{{ clean_badge }}</span>
+        {%- assign badge_offset = badge_offset | plus: 30 -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+    <!-- Wishlist & Compare Overlay Actions -->
+    {%- if product != blank -%}
+      <div class="product-card__actions">
+        {%- if settings.show_wishlist_card -%}
+          <button type="button" class="card-action-btn js-wishlist-toggle" data-handle="{{ product.handle }}" aria-label="Add to wishlist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
+        {%- endif -%}
+        {%- if settings.show_compare_card -%}
+          <button type="button" class="card-action-btn js-compare-toggle" data-handle="{{ product.handle }}" aria-label="Add to compare">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+          </button>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <!-- Main Images -->
+    <a href="{{ url }}" class="product-card__link">
+      {%- if featured_image != blank -%}
+        <img class="product-card__main-img" src="{{ featured_image | image_url: width: 600 }}" alt="{{ title | escape }}" loading="lazy">
+        {%- if settings.show_secondary_image and secondary_image != blank -%}
+          <img class="product-card__hover-img" src="{{ secondary_image | image_url: width: 600 }}" alt="{{ title | escape }}" loading="lazy">
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg product-card__main-img' }}
+      {%- endif -%}
+    </a>
+
+    <!-- Luxury Overlay Specific Inner Block -->
+    {%- if layout_style == 'luxury-overlay' -%}
+      <div class="product-card__overlay-content">
+        <h3 class="product-card__title"><a href="{{ url }}">{{ title }}</a></h3>
+        <div class="product-card__price-wrapper">
+          {%- if compare_at_price > price -%}
+            <span class="product-card__price product-card__price--compare">{{ compare_at_price | money }}</span>
+          {%- endif -%}
+          <span class="product-card__price">{{ price | money }}</span>
+        </div>
+      </div>
+    {%- endif -%}
+
+    <!-- Quick Add Hover Overlay Button -->
+    {%- if quick_add_enabled and available and product != blank -%}
+      <div class="product-card__quick-add-btn-wrapper">
+        <form method="post" action="/cart/add" class="js-quick-add-form" enctype="multipart/form-data">
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+          <input type="hidden" name="quantity" value="1">
+          <button type="submit" class="product-card__quick-add-btn js-quick-add-submit">
+            {{ 'general.product.quick_add' | t }}
+          </button>
+        </form>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <!-- Standard Info Text for Minimal & Classic Layouts -->
+  {%- if layout_style != 'luxury-overlay' -%}
+    <div class="product-card__info">
+      {%- if settings.show_vendor -%}
+        <span class="product-card__vendor">{{ vendor }}</span>
+      {%- endif -%}
+
+      <h3 class="product-card__title"><a href="{{ url }}">{{ title }}</a></h3>
+      
+      <div class="product-card__price-wrapper">
+        {%- if compare_at_price > price -%}
+          <span class="product-card__price product-card__price--compare">{{ compare_at_price | money }}</span>
+        {%- endif -%}
+        <span class="product-card__price">{{ price | money }}</span>
+      </div>
+
+      <!-- Variant Color Swatches -->
+      {%- if show_swatches and product != blank -%}
+        {%- for option in product.options_with_values -%}
+          {%- assign downcase_name = option.name | downcase -%}
+          {%- if downcase_name contains 'color' or downcase_name contains 'colour' -%}
+            <div class="swatch-container">
+              {%- for value in option.values -%}
+                <!-- Find matching variant for swatch image swap -->
+                {%- assign match_variant = blank -%}
+                {%- for variant in product.variants -%}
+                  {%- if variant.options contains value -%}
+                    {%- assign match_variant = variant -%}
+                    {%- break -%}
+                  {%- endif -%}
+                {%- endfor -%}
+                <div class="swatch-item {% if option.selected_value == value %}active{% endif %}" 
+                     style="background-color: {{ value | downcase | replace: ' ', '' }};"
+                     data-variant-id="{{ match_variant.id }}"
+                     data-variant-image="{% if match_variant.featured_image %}{{ match_variant.featured_image | image_url: width: 600 }}{% endif %}"
+                     title="{{ value | escape }}">
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</div>

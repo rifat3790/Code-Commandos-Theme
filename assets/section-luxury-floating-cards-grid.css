@@ -1,0 +1,153 @@
+.floating-cards-section {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.floating-cards__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--grid-gap, 30px);
+}
+
+@media (max-width: 991px) {
+  .floating-cards__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .floating-cards__grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* Card item */
+.floating-cards__item {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--image-border-radius);
+  aspect-ratio: 3/4;
+  background-color: #fafafa;
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+}
+
+.floating-cards__image-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.floating-cards__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.floating-cards__item:hover img {
+  transform: scale(1.06);
+}
+
+.floating-cards__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.6) 100%);
+  z-index: 2;
+  transition: opacity 0.5s ease;
+}
+
+/* Glassmorphic floating card */
+.floating-cards__card {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: calc(var(--image-border-radius) / 2);
+  padding: 25px;
+  box-sizing: border-box;
+  transform: translateY(10px);
+  opacity: 0.95;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.5s ease, border-color 0.5s ease;
+}
+
+.floating-cards__item:hover .floating-cards__card {
+  transform: translateY(0);
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Dark mode adjustment for card */
+.color-scheme--2 .floating-cards__card {
+  background: rgba(0, 0, 0, 0.25);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.color-scheme--2 .floating-cards__item:hover .floating-cards__card {
+  background: rgba(0, 0, 0, 0.35);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.floating-cards__subtitle {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--color-accent);
+  margin-bottom: 5px;
+  display: block;
+}
+
+.floating-cards__title {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0 0 10px 0;
+  color: #ffffff;
+}
+
+.floating-cards__text {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.5;
+  color: #ffffff;
+  opacity: 0.85;
+  margin: 0 0 15px 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1), margin-bottom 0.5s;
+}
+
+.floating-cards__item:hover .floating-cards__text {
+  max-height: 80px;
+  margin-bottom: 15px;
+}
+
+.floating-cards__link {
+  font-family: var(--font-body);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  text-decoration: underline;
+  display: inline-block;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.floating-cards__link:hover {
+  opacity: 1;
+}

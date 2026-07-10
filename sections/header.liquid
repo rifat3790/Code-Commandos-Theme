@@ -1,0 +1,322 @@
+{{ 'section-header.css' | asset_url | stylesheet_tag }}
+
+<header class="header-section color-{{ section.settings.color_scheme | default: 'scheme-1' }}" data-section-id="{{ section.id }}">
+  
+  <!-- Utility Top Header Bar (Dynamic Localization Form) -->
+  {%- if section.settings.enable_top_bar -%}
+    <div class="header-top-bar hide-mobile">
+      {%- form 'localization', id: 'HeaderLocalizationForm', class: 'localization-form' -%}
+        <div class="header-top-bar__container section-container-{{ section.settings.container_type }}">
+          
+          <div class="header-top-bar__left">
+            {%- if section.settings.show_location_desktop -%}
+              <span>Location: <strong>{{ section.settings.location_text | default: 'Paris, France' }}</strong></span>
+            {%- endif -%}
+          </div>
+
+          <div class="header-top-bar__center">
+            {%- if section.settings.show_language_desktop -%}
+              <div class="header-dropdown-selector">
+                <select name="locale_code" onchange="this.form.submit()" class="header-select" aria-label="Language Selector">
+                  {%- for language in localization.available_languages -%}
+                    <option value="{{ language.iso_code }}" {% if language.iso_code == localization.language.iso_code %}selected{% endif %}>
+                      {{ language.endonym_name | capitalize }}
+                    </option>
+                  {%- endfor -%}
+                </select>
+              </div>
+            {%- endif -%}
+          </div>
+
+          <div class="header-top-bar__right">
+            {%- if section.settings.show_currency_desktop -%}
+              <div class="header-dropdown-selector">
+                <select name="country_code" onchange="this.form.submit()" class="header-select" aria-label="Currency Selector">
+                  {%- for country in localization.available_countries -%}
+                    <option value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>
+                      {{ country.currency.iso_code }} ({{ country.currency.symbol }})
+                    </option>
+                  {%- endfor -%}
+                </select>
+              </div>
+            {%- endif -%}
+          </div>
+
+        </div>
+      {%- endform -%}
+    </div>
+  {%- endif -%}
+
+  <!-- Main Navigation Bar -->
+  <div class="header-wrapper">
+    <div class="header-container section-container-{{ section.settings.container_type }}">
+      
+      <!-- Hamburger Menu for Mobile -->
+      <button type="button" class="header__mobile-menu-trigger js-mobile-menu-open" aria-label="Open menu">
+        {% render 'icons', icon: 'menu' %}
+      </button>
+
+      <!-- Logo Block -->
+      <div class="header__logo">
+        <a href="/">
+          {%- if section.settings.logo != blank -%}
+            <img src="{{ section.settings.logo | image_url: width: 250 }}" alt="{{ shop.name | escape }}">
+          {%- else -%}
+            <span class="logo-text">{{ shop.name }}</span>
+          {%- endif -%}
+        </a>
+      </div>
+
+      <!-- Main Navigation Menu -->
+      <nav class="header__nav-menu" role="navigation">
+        <ul class="header__nav-list">
+          {%- assign header_menu = section.settings.menu | default: 'main-menu' -%}
+          {%- for link in linklists[header_menu].links -%}
+            <li class="header__nav-item {% if link.links != blank %}header__nav-item--has-dropdown{% endif %}">
+              <a href="{{ link.url }}" class="header__nav-link {% if link.active %}header__nav-link--active{% endif %}">
+                {{ link.title }}
+              </a>
+              {%- if link.links != blank -%}
+                <div class="header__dropdown-menu">
+                  <ul class="header__dropdown-list">
+                    {%- for childlink in link.links -%}
+                      <li class="header__dropdown-item">
+                        <a href="{{ childlink.url }}" class="header__dropdown-link">
+                          {{ childlink.title }}
+                        </a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+
+      <!-- Right Hand Actions -->
+      <div class="header__actions">
+        
+        {%- assign wishlist_url = pages[settings.wishlist_page].url | default: pages.wishlist.url | default: '/pages/wishlist' -%}
+        {%- assign compare_url = pages[settings.compare_page].url | default: pages.compare.url | default: pages.comapre.url | default: '/pages/compare' -%}
+
+        <!-- Wishlist -->
+        {%- if section.settings.show_wishlist_header_desktop or section.settings.show_wishlist_header_mobile -%}
+          <a href="{{ wishlist_url }}" class="header__action-icon {% unless section.settings.show_wishlist_header_desktop %}hide-desktop{% endunless %} {% unless section.settings.show_wishlist_header_mobile %}hide-mobile{% endunless %}" aria-label="Wishlist">
+            {% render 'icons', icon: 'wishlist' %}
+            <span class="wishlist-count-bubble">0</span>
+          </a>
+        {%- endif -%}
+
+        <!-- Compare -->
+        {%- if section.settings.show_compare_header_desktop or section.settings.show_compare_header_mobile -%}
+          <a href="{{ compare_url }}" class="header__action-icon {% unless section.settings.show_compare_header_desktop %}hide-desktop{% endunless %} {% unless section.settings.show_compare_header_mobile %}hide-mobile{% endunless %}" aria-label="Compare">
+            {% render 'icons', icon: 'compare' %}
+            <span class="compare-count-bubble">0</span>
+          </a>
+        {%- endif -%}
+
+        <!-- Search -->
+        {%- if section.settings.show_search_desktop or section.settings.show_search_mobile -%}
+          <a href="/search" class="header__action-icon js-search-trigger {% unless section.settings.show_search_desktop %}hide-desktop{% endunless %} {% unless section.settings.show_search_mobile %}hide-mobile{% endunless %}" aria-label="Search">
+            {%- if section.settings.custom_icon_search != blank -%}
+              <img src="{{ section.settings.custom_icon_search | image_url: width: 44 }}" alt="Search icon" class="custom-header-icon">
+            {%- else -%}
+              {% render 'icons', icon: 'search' %}
+            {%- endif -%}
+          </a>
+        {%- endif -%}
+        
+        <!-- Account -->
+        {%- if section.settings.show_account_desktop or section.settings.show_account_mobile -%}
+          <a href="/account" class="header__action-icon {% unless section.settings.show_account_desktop %}hide-desktop{% endunless %} {% unless section.settings.show_account_mobile %}hide-mobile{% endunless %}" aria-label="Account">
+            {%- if section.settings.custom_icon_account != blank -%}
+              <img src="{{ section.settings.custom_icon_account | image_url: width: 44 }}" alt="Account icon" class="custom-header-icon">
+            {%- else -%}
+              {% render 'icons', icon: 'account' %}
+            {%- endif -%}
+          </a>
+        {%- endif -%}
+        
+        <!-- Cart -->
+        {%- if section.settings.show_cart_desktop or section.settings.show_cart_mobile -%}
+          <a href="/cart" class="header__action-icon js-open-cart {% unless section.settings.show_cart_desktop %}hide-desktop{% endunless %} {% unless section.settings.show_cart_mobile %}hide-mobile{% endunless %}" aria-label="Cart">
+            {%- if section.settings.custom_icon_cart != blank -%}
+              <img src="{{ section.settings.custom_icon_cart | image_url: width: 44 }}" alt="Cart icon" class="custom-header-icon">
+            {%- else -%}
+              {% render 'icons', icon: 'cart' %}
+            {%- endif -%}
+            <span class="cart-count-bubble {% if cart.item_count > 0 %}active{% endif %}">
+              {{ cart.item_count }}
+            </span>
+          </a>
+        {%- endif -%}
+
+      </div>
+
+    </div>
+  </div>
+</header>
+
+
+
+{% schema %}
+{
+  "name": "Header Settings",
+  "settings": [
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" },
+        { "value": "fullwidth", "label": "Full Width (Edge-to-Edge)" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_top_bar",
+      "label": "Enable Utility Top Bar",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Desktop Top Bar elements"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_location_desktop",
+      "label": "Show Location info",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "location_text",
+      "label": "Location text label",
+      "default": "Paris, France"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_language_desktop",
+      "label": "Show Language selector",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_currency_desktop",
+      "label": "Show Currency selector",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Desktop Action Options"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search_desktop",
+      "label": "Show Search on Desktop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account_desktop",
+      "label": "Show Account on Desktop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart_desktop",
+      "label": "Show Cart on Desktop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wishlist_header_desktop",
+      "label": "Show Wishlist on Desktop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_compare_header_desktop",
+      "label": "Show Compare on Desktop",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Mobile Action Options"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search_mobile",
+      "label": "Show Search on Mobile",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account_mobile",
+      "label": "Show Account on Mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart_mobile",
+      "label": "Show Cart on Mobile",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wishlist_header_mobile",
+      "label": "Show Wishlist on Mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_compare_header_mobile",
+      "label": "Show Compare on Mobile",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Custom SVG/PNG Icons"
+    },
+    {
+      "type": "image_picker",
+      "id": "custom_icon_search",
+      "label": "Custom Search Icon"
+    },
+    {
+      "type": "image_picker",
+      "id": "custom_icon_account",
+      "label": "Custom Account Icon"
+    },
+    {
+      "type": "image_picker",
+      "id": "custom_icon_cart",
+      "label": "Custom Cart Icon"
+    },
+    {
+      "type": "header",
+      "content": "Navigation Menu"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo Image"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main Navigation Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

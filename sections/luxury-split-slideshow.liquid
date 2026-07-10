@@ -1,0 +1,169 @@
+{{ 'section-luxury-split-slideshow.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-luxury-split-slideshow.js' | asset_url }}" defer="defer"></script>
+
+<section class="split-slideshow-section color-{{ section.settings.color_scheme | default: 'scheme-1' }}" 
+         data-interval="{{ section.settings.slideshow_interval | times: 1000 }}"
+         style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  
+  <div class="section-container-{{ section.settings.container_type }}">
+    
+    <div class="split-slideshow__grid">
+      
+      <!-- Left: Slideshow Images list -->
+      <div class="split-slideshow__gallery">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'image' -%}
+            <div class="split-slideshow__slide {% if forloop.first %}active{% endif %}" {{ block.shopify_attributes }}>
+              {%- if block.settings.image != blank -%}
+                <img src="{{ block.settings.image | image_url: width: 1000 }}" alt="{{ section.settings.heading | escape }}" loading="lazy">
+              {%- else -%}
+                {{ 'lifestyle-' | append: forloop.index | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <!-- Right: Content Column -->
+      <div class="split-slideshow__content text-align-{{ section.settings.alignment }}">
+        <div class="split-slideshow__content-wrapper">
+          {%- if section.settings.subheading != blank -%}
+            <span class="split-slideshow__subtitle">{{ section.settings.subheading }}</span>
+          {%- endif -%}
+          {%- if section.settings.heading != blank -%}
+            <h2 class="split-slideshow__title">{{ section.settings.heading }}</h2>
+          {%- endif -%}
+          {%- if section.settings.text != blank -%}
+            <p class="split-slideshow__text">{{ section.settings.text }}</p>
+          {%- endif -%}
+          {%- if section.settings.btn_label != blank -%}
+            <a href="{{ section.settings.btn_url | default: '#' }}" class="btn-primary split-slideshow__btn">
+              {{ section.settings.btn_label }}
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Luxury Split Slideshow",
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "default", "label": "Default (1400px)" },
+        { "value": "container", "label": "Container Width (1100px)" },
+        { "value": "fullwidth", "label": "Full Width (Edge-to-Edge)" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Maison Signature"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Couture Design Statement"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Paragraph Text",
+      "default": "Discover the art of luxury tailoring and modern craftsmanship. Made using finest materials, each slide represents a unique bespoke story."
+    },
+    {
+      "type": "text",
+      "id": "btn_label",
+      "label": "Button Label",
+      "default": "Explore Maison"
+    },
+    {
+      "type": "url",
+      "id": "btn_url",
+      "label": "Button Link URL"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Text Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "slideshow_interval",
+      "min": 3,
+      "max": 8,
+      "step": 1,
+      "unit": "s",
+      "label": "Slideshow Change Interval",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Slideshow Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Select Slide Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Split Slideshow",
+      "blocks": [
+        { "type": "image" },
+        { "type": "image" },
+        { "type": "image" }
+      ]
+    }
+  ]
+}
+{% endschema %}
